@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="description" content="NASA Picture of the Day" />
+  <meta name="keywords" content="NASA, Picture-of-the-Day, Space, API, Picture, Day, HTML, CSS, JavaScript" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NASA Picture of the Day</title>
+
+  <!-- external CSS link -->
+  <link rel="stylesheet" href="css/normalize.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <main>
+    <section>
+      <h2>NASA's Picture of the Day</h2>
+      <h1 id="displayDate"></h1>
+      <h2 id="title"></h2>
+    </section>
+    <a href="#"><img src="" alt="" id="apod" /></a>
+    <div id="videoContainer" class="hidden">
+      <video controls>
+        <source id="videoSource" src="" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+      <p id="videoError" class="hidden">
+        Video blocked by browser extension. <a id="videoDirectLink" href="#" target="_blank" rel="noopener">Open video
+          directly ↗</a>
+      </p>
+    </div>
+    <div id="iframeContainer" class="hidden">
+      <iframe allow="fullscreen" class="iframe" src="" frameborder="0"></iframe>
+    </div>
+    <small class="hidden"></small>
+    <p id="description">&nbsp;</p>
+
+    <section>
+      <h3>Pick a date to see more:</h3>
+      <input type="date" name="" id="datePicker" value="" placeholder="" />
+      <button type="button" name="button">Get Picture</button>
+    </section>
+  </main>
+  <script type="text/javascript" src="js/main.js"></script>
+</body>
+
+</html>

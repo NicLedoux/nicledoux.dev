@@ -1,0 +1,16 @@
+{
+  // Cloudflare Workers config for nicledoux.dev (spec §3, D3, D21).
+  // Phase 1: static assets only. Phase 2 adds the Worker script ("main"), KV, and the contact form bindings.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nicledoux",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+  },
+  // The site is served only on the custom domain. No second public copy on workers.dev.
+  "routes": [{ "pattern": "nicledoux.dev", "custom_domain": true }],
+  "workers_dev": false,
+  "observability": { "enabled": true },
+}

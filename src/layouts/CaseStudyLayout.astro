@@ -1,0 +1,105 @@
+---
+// Product-first pages (work index, case studies, 404): full width, no photo panel (D12).
+import BaseLayout from './BaseLayout.astro';
+import { SITE, NAV } from '../site';
+
+interface Props {
+  title: string;
+  description: string;
+  current?: string;
+  ogImage?: string;
+}
+
+const { title, description, current, ogImage } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} ogImage={ogImage}>
+  <header class="topbar">
+    <a class="name" href="/">
+      {SITE.name}
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        {NAV.map((item) => (
+          <li>
+            <a href={item.href} aria-current={item.href === current ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </header>
+  <main id="main" class="page" tabindex="-1">
+    <slot />
+  </main>
+  <footer class="footer">
+    <ul>
+      {SITE.social.map((s) => (
+        <li>
+          <a href={s.href} rel="me noopener">
+            {s.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="mono">
+      © {new Date().getFullYear()} {SITE.name}
+    </p>
+  </footer>
+</BaseLayout>
+
+<style>
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-6);
+    padding: var(--space-4) var(--space-6);
+    border-bottom: 1px solid var(--c-border);
+  }
+  .name {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: var(--step-1);
+    color: var(--c-text);
+    text-decoration: none;
+  }
+  nav ul,
+  .footer ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+  }
+  nav a,
+  .footer a {
+    display: inline-block;
+    min-height: 24px;
+    padding-block: 2px;
+  }
+  nav a:not([aria-current]) {
+    text-decoration: none;
+  }
+  .page {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: var(--space-8) var(--space-6) var(--space-12);
+  }
+  .page:focus {
+    outline: none;
+  }
+  .footer {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: var(--space-6);
+    border-top: 1px solid var(--c-border);
+    color: var(--c-muted);
+  }
+  .footer p {
+    margin: var(--space-3) 0 0;
+  }
+</style>

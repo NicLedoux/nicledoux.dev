@@ -1,0 +1,49 @@
+---
+import PanelLayout from '../layouts/PanelLayout.astro';
+import tetonBarn from '../assets/panels/teton-barn.jpg';
+import { SITE } from '../site';
+---
+
+<PanelLayout
+  title="Contact"
+  description="Get in touch with Nic Ledoux by email, GitHub, or LinkedIn."
+  photo={tetonBarn}
+  photoAlt="A weathered wooden barn below the snow-covered Teton peaks at dawn."
+  focus="38% 55%"
+  caption="Barn below the Tetons, Wyoming"
+  current="/contact/"
+>
+  <h1>Contact</h1>
+  <p>Thanks for visiting. If you have a question, a project, or just want to say hi, email me.</p>
+  <p class="email">
+    <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+  </p>
+  <ul class="links">
+    {SITE.social.map((s) => (
+      <li>
+        <a href={s.href} rel="me noopener">
+          {s.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</PanelLayout>
+
+<style>
+  .email {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: var(--step-2);
+    margin: var(--space-6) 0;
+  }
+  .links {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    gap: var(--space-6);
+  }
+  .links a {
+    display: inline-block;
+    min-height: 24px;
+  }
+</style>

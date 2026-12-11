@@ -1,0 +1,84 @@
+---
+// The HTML shell for every new page: head tags, fonts, skip link.
+import { Font } from 'astro:assets';
+import '../styles/global.css';
+import { SITE } from '../site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Absolute or root-relative path of the share image. */
+  ogImage?: string;
+  /** Preload tags for the LCP image (from PanelPhoto). */
+  preload?: { srcset: string; sizes: string; type: string; media?: string }[];
+}
+
+const { title, description, ogImage = '/og-default.jpg', preload = [] } = Astro.props;
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const fullTitle = title === SITE.name ? SITE.name : `${title} · ${SITE.name}`;
+const ogImageUrl = new URL(ogImage, SITE.url).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#f7f6f3" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {preload.map((p) => (
+      <link
+        rel="preload"
+        as="image"
+        type={p.type}
+        imagesrcset={p.srcset}
+        imagesizes={p.sizes}
+        media={p.media}
+        fetchpriority="high"
+      />
+    ))}
+
+    <Font cssVariable="--font-body" preload={[{ weight: 400, style: 'normal' }]} />
+    <Font cssVariable="--font-display" />
+    <Font cssVariable="--font-mono" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    <slot />
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    left: var(--space-4);
+    top: -100px;
+    z-index: 100;
+    padding: var(--space-2) var(--space-4);
+    background: var(--c-card);
+    color: var(--c-text);
+    border: 2px solid var(--c-accent);
+    border-radius: var(--radius);
+    font-weight: 500;
+  }
+  .skip-link:focus {
+    top: var(--space-4);
+  }
+</style>

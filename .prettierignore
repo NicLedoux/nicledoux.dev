@@ -1,0 +1,13 @@
+dist/
+.astro/
+.wrangler/
+node_modules/
+OldSite/
+public/legacy/
+public/_redirects
+public/_headers
+spec/
+package-lock.json
+.lighthouseci/
+playwright-report/
+test-results/

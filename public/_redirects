@@ -1,0 +1,15 @@
+# Short links to the 2022 apps inside the legacy site (spec §3d).
+/legacy/nasa-apod-v1/       /legacy/2022/assets/portfolio/NASA_apod/          301
+/legacy/nasa-apod-v1        /legacy/2022/assets/portfolio/NASA_apod/          301
+/legacy/wow/                /legacy/2022/assets/portfolio/wow/                301
+/legacy/wow                 /legacy/2022/assets/portfolio/wow/                301
+/legacy/cocktail-search/    /legacy/2022/assets/portfolio/CocktailSearchApp/  301
+/legacy/cocktail-search     /legacy/2022/assets/portfolio/CocktailSearchApp/  301
+/legacy/photography/        /legacy/2022/assets/portfolio/Photography/        301
+/legacy/photography         /legacy/2022/assets/portfolio/Photography/        301
+# Case fix: the old index links to "photography/", the folder is "Photography/".
+/legacy/2022/assets/portfolio/photography/*  /legacy/2022/assets/portfolio/Photography/:splat  301
+# Case fix: the old index uses "thumbs/wow.jpg", the file is "thumbs/Wow.jpg".
+/legacy/2022/images/thumbs/wow.jpg  /legacy/2022/images/thumbs/Wow.jpg  301
+# Furniture World is held back until client branding is cleared (Q1). Temporary.
+/legacy/2022/assets/portfolio/FurnitureWorld/*  /work/  302
