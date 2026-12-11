@@ -90,7 +90,7 @@ describe('build output', () => {
     expect(existsSync(path.join(DIST, 'legacy/2022/index.html'))).toBe(true);
     expect(existsSync(path.join(DIST, 'legacy/2022/assets/portfolio/NASA_apod/index.html'))).toBe(true);
     expect(existsSync(path.join(DIST, 'legacy/2022/assets/portfolio/LevelGround'))).toBe(false); // D16
-    expect(existsSync(path.join(DIST, 'legacy/2022/assets/portfolio/FurnitureWorld'))).toBe(false); // Q1
+    expect(existsSync(path.join(DIST, 'legacy/2022/assets/portfolio/FurnitureWorld/index.html'))).toBe(true); // D24
     expect(existsSync(path.join(DIST, 'legacy/2022/netlify'))).toBe(false);
     expect(existsSync(path.join(DIST, 'legacy/2022/netlify.toml'))).toBe(false);
     expect(existsSync(path.join(DIST, 'legacy/2022/images/fulls/14.jpg'))).toBe(false);

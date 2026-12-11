@@ -5,7 +5,8 @@ year: 2022
 stack: [HTML email, Inline CSS, Table layout]
 status: featured
 order: 3
-links: {}
+links:
+  legacy: /legacy/furniture-world/
 ---
 
-Case study in Phase 3. Client branding stays hidden until confirmed (Q1).
+Case study in Phase 3.

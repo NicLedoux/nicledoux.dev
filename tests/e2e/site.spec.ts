@@ -135,6 +135,7 @@ test.describe('legacy site and headers', () => {
     const cases: [string, string][] = [
       ['/legacy/wow/', '/legacy/2022/assets/portfolio/wow/'],
       ['/legacy/nasa-apod-v1/', '/legacy/2022/assets/portfolio/NASA_apod/'],
+      ['/legacy/furniture-world/', '/legacy/2022/assets/portfolio/FurnitureWorld/'],
       ['/legacy/2022/assets/portfolio/photography/index.html', '/legacy/2022/assets/portfolio/Photography/index.html'],
     ];
     for (const [from, to] of cases) {
