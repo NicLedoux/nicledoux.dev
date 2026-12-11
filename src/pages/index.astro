@@ -1,0 +1,84 @@
+---
+import PanelLayout from '../layouts/PanelLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getProjects } from '../lib/projects';
+import cholla from '../assets/panels/cholla.jpg';
+
+const featured = await getProjects('featured');
+const archive = await getProjects('archive');
+---
+
+<PanelLayout
+  title="Nic Ledoux"
+  description="Nic Ledoux is a software engineer, veteran, and photographer who builds reliable web apps."
+  photo={cholla}
+  photoAlt="Cholla cactus glowing in the light of a desert sunset."
+  focus="50% 40%"
+  caption="Cholla at sunset, Arizona"
+  current="/"
+>
+  <h1>Software engineer building practical, reliable web apps.</h1>
+  <p class="lede">
+    MS in Computer Science at Ball State University. U.S. Army veteran and former chef. Based in Arizona.
+  </p>
+
+  <section aria-labelledby="selected-work">
+    <h2 id="selected-work" class="section-label mono">
+      Selected work
+    </h2>
+    <ul class="cards">
+      {featured.map((p) => (
+        <li>
+          <ProjectCard project={p} />
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="archive">
+    <h2 id="archive" class="section-label mono">
+      Archive
+    </h2>
+    <ul class="cards">
+      {archive.map((p) => (
+        <li>
+          <ProjectCard project={p} />
+        </li>
+      ))}
+    </ul>
+    <p class="legacy-link">
+      Want the full picture? <a href="/legacy/2022/">See my 2022 site</a>.
+    </p>
+  </section>
+</PanelLayout>
+
+<style>
+  .lede {
+    color: var(--c-muted);
+    max-width: 48ch;
+    margin-bottom: var(--space-12);
+  }
+  section {
+    margin-bottom: var(--space-12);
+  }
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--c-muted);
+    margin-bottom: var(--space-4);
+  }
+  .cards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-3);
+  }
+  .legacy-link {
+    margin-top: var(--space-6);
+    color: var(--c-muted);
+  }
+</style>

@@ -1,0 +1,42 @@
+---
+import PanelLayout from '../layouts/PanelLayout.astro';
+import mtHood from '../assets/panels/mt-hood-sunrise.jpg';
+import { SITE } from '../site';
+---
+
+<PanelLayout
+  title="About"
+  description="About Nic Ledoux: Army veteran, former chef, and software engineer in a Master's in Computer Science program."
+  photo={mtHood}
+  photoAlt="Mount Hood at sunrise, reflected in a still lake with mist over the water."
+  focus="50% 35%"
+  caption="Mt Hood at sunrise, Oregon"
+  current="/about/"
+>
+  <h1>About</h1>
+  <p>
+    I first got interested in building websites in high school, experimenting with GeoCities and Angelfire. After
+    graduating, I served in the U.S. Army. That took my life in a different direction for a while and led me to culinary
+    school, restaurant work, and management. Over the years I kept finding myself drawn to the technology side of the
+    job: Excel tools for food costing, POS and inventory systems, menus and marketing materials, and ways software could
+    make day-to-day operations easier.
+  </p>
+  <p>
+    That interest brought me back to programming and digital work full time. Today I manage digital publishing and
+    marketing projects for a trade magazine, where I work with HTML and CSS, advertising platforms, reporting tools,
+    Python, and AI-assisted workflows. I am also pursuing a Master of Science in Computer Science at Ball State
+    University, with coursework in software development, data analytics, machine learning, AI, and full-stack web
+    development. I am focused on continuing that move into software and IT, especially work involving automation, data,
+    and practical problem solving.
+  </p>
+  <p>
+    I also photograph landscapes across the American West. You can see more of my photos on
+    <a href="https://www.instagram.com/nicledouxphotos/" rel="me noopener">
+      Instagram
+    </a>
+    .
+  </p>
+  <p>
+    <a href={SITE.resume}>Download my résumé (PDF)</a>
+  </p>
+</PanelLayout>

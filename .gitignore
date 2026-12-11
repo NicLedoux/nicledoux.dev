@@ -1,0 +1,52 @@
+# Build output
+dist/
+.astro/
+.wrangler/
+# Generated at build time from OldSite/ (scripts/copy-legacy.mjs)
+public/legacy/
+
+# Dependencies
+node_modules/
+
+# Test and tool output
+test-results/
+playwright-report/
+blob-report/
+.lighthouseci/
+coverage/
+*.tsbuildinfo
+.eslintcache
+__pycache__/
+*.py[cod]
+
+# Environment and secrets (keep example files)
+.env
+.env.*
+!.env.example
+.dev.vars*
+!.dev.vars.example
+*.pem
+*.key
+.netlify/
+.claude/settings.local.json
+
+# Editors and OS
+.vscode/
+.idea/
+*.code-workspace
+.DS_Store
+._*
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Design source files
+*.psd
+
+# Not for publication: photo of another person (decision 2026-12-11)
+OldSite/images/fulls/14.jpg
+OldSite/images/PhotoThumbs/14.jpg
+# Old resume with a phone number; nothing links to it
+OldSite/assets/oldNicLedouxResume.pdf

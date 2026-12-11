@@ -1,0 +1,106 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { project, headingLevel = 'h3' } = Astro.props;
+const { title, summary, year, stack, thumbnail, thumbnailAlt, links, note } = project.data;
+const Heading = headingLevel;
+// Phase 3 adds case-study pages; until then the card links to the best available target.
+const href = links.live ?? links.legacy ?? links.code;
+---
+
+<article class="card">
+  <div class="thumb" aria-hidden={thumbnail ? undefined : 'true'}>
+    {thumbnail && <Image src={thumbnail} alt={thumbnailAlt ?? ''} widths={[176, 352]} sizes="176px" loading="lazy" />}
+  </div>
+  <div class="body">
+    <div class="head">
+      <Heading class="title">{href ? <a href={href}>{title}</a> : title}</Heading>
+      <span class="mono year">{year}</span>
+    </div>
+    <p class="summary">{summary}</p>
+    <p class="mono stack">
+      <span class="visually-hidden">Built with: </span>
+      {stack.join(' · ')}
+    </p>
+    {note && <p class="note">{note}</p>}
+  </div>
+</article>
+
+<style>
+  .card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: var(--space-4);
+    padding: var(--space-4);
+    background: var(--c-card);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius);
+  }
+  .card:has(a:hover) {
+    border-color: var(--c-accent);
+  }
+  .thumb {
+    aspect-ratio: 4 / 3;
+    border-radius: 4px;
+    background: var(--c-border);
+    overflow: hidden;
+  }
+  .thumb :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-3);
+  }
+  .title {
+    font-family: var(--font-body);
+    font-size: var(--step-1);
+    margin: 0;
+  }
+  .title a {
+    color: var(--c-text);
+    text-decoration: none;
+  }
+  /* The whole card is the click target; the link stays the accessible name. */
+  .title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius);
+  }
+  .title a:focus-visible {
+    outline: none;
+  }
+  .title a:focus-visible::after {
+    outline: 3px solid var(--c-focus);
+    outline-offset: 2px;
+  }
+  .year {
+    color: var(--c-muted);
+  }
+  .summary {
+    color: var(--c-muted);
+    margin: var(--space-1) 0 var(--space-2);
+  }
+  .stack {
+    color: var(--c-accent);
+    margin: 0;
+  }
+  .note {
+    font-size: var(--step--1);
+    color: var(--c-muted);
+    margin: var(--space-2) 0 0;
+  }
+</style>

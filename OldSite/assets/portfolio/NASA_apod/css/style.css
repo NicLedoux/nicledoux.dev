@@ -1,0 +1,329 @@
+/******************************************
+/* CSS
+/*******************************************/
+/* Box Model Hack */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-font-smoothing: antialiased;
+  -o-font-smoothing: antialiased;
+  font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Clear fix hack */
+.clearfix:after {
+  content: ".";
+  display: block;
+  clear: both;
+  visibility: hidden;
+  line-height: 0;
+  height: 0;
+}
+
+.clear {
+  clear: both;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: "Open Sans", Helvetica, Arial, sans-serif;
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 30px;
+  color: #ffffff;
+  background-color: #000;
+  background-image: url("https://nicledoux.com/assets/portfolio/NASA_apod/img/NASA_widefield.jpg");
+}
+/******************************************
+/* LAYOUT
+/*******************************************/
+
+main {
+  margin: 50px auto;
+  display: flex;
+  flex-direction: column;
+  box-shadow:
+    0 8px 10px -5px rgb(0 0 0 / 16%),
+    0 16px 24px 2px rgb(0 0 0 / 11%),
+    0 6px 30px 5px rgb(0 0 0 / 10%);
+  -moz-box-shadow:
+    0 8px 10px -5px rgb(0 0 0 / 16%),
+    0 16px 24px 2px rgb(0 0 0 / 11%),
+    0 6px 30px 5px rgb(0 0 0 / 10%);
+  -webkit-box-shadow:
+    0 8px 10px -5px rgb(0 0 0 / 16%),
+    0 16px 24px 2px rgb(0 0 0 / 11%),
+    0 6px 30px 5px rgb(0 0 0 / 10%);
+  max-width: 37.5rem;
+  width: 100%;
+  position: relative;
+  background-color: #171b1e;
+  padding: 0px;
+  border-radius: 10px;
+  border: 1px solid rgba(21, 21, 21, 0.3);
+}
+
+main > section {
+  padding: 10px;
+  margin: auto;
+  width: 100%;
+  max-width: 37.5rem;
+}
+
+img {
+  display: block;
+  margin: 0 auto;
+  max-width: 31.25rem;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#datePicker {
+  border-radius: 5px;
+  background: rgb(249, 250, 250);
+  border: 1px solid rgb(181, 189, 196);
+  font-size: 1rem;
+  height: 2.5rem;
+  line-height: 1.5rem;
+  padding: 20px 8px;
+  color: rgb(8, 9, 10);
+  box-shadow: none;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin: auto;
+  justify-content: space-around;
+}
+
+#datePicker:active {
+  background-color: #fff;
+  border-color: #f96;
+  box-shadow: 1px 1px 0 #f96;
+}
+
+.iframe {
+  margin: 0 auto;
+  padding: 10px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 600px;
+  height: 100%;
+  max-height: 500px;
+}
+video {
+  display: block;
+  margin: 0 auto;
+  padding: 10px 0;
+  width: 100%;
+  max-width: 600px;
+  max-height: 500px;
+}
+a {
+  display: block;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+body > main > section {
+  margin: auto;
+}
+
+div.input {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin: auto;
+  justify-content: space-around;
+}
+
+/******************************************
+/* ADDITIONAL STYLES
+/*******************************************/
+h1 {
+  margin: auto;
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 40px;
+  font-weight: 700;
+  padding: 20px;
+}
+
+h4 {
+  margin: auto;
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 20px;
+  padding: 0 0 20px 0;
+}
+
+h2 {
+  margin: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  line-height: 50px;
+  padding: 20px 0;
+  font-size: 40px;
+  font-weight: 700;
+  text-align: center;
+  color: #fcc79b;
+}
+
+h3 {
+  margin: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 0;
+}
+
+::-webkit-input-placeholder {
+  color: #888;
+}
+:-moz-placeholder {
+  color: #888;
+}
+::-moz-placeholder {
+  color: #888;
+}
+:-ms-input-placeholder {
+  color: #888;
+}
+
+button {
+  font:
+    400 12px/16px "Open Sans",
+    Helvetica,
+    Arial,
+    sans-serif;
+  margin: auto;
+  outline: none;
+  cursor: pointer;
+  font-weight: 500;
+  padding: 0 16px;
+  border-radius: 4px;
+  color: #fff;
+  background: #f96;
+  line-height: 24px;
+  font-size: 14px;
+  height: 36px;
+  word-spacing: 0px;
+  letter-spacing: 0.0892857143em;
+  text-decoration: none;
+  text-transform: uppercase;
+  min-width: 64px;
+  border: none;
+  text-align: center;
+  box-shadow:
+    0px 3px 1px -2px rgb(0 0 0 / 20%),
+    0px 2px 2px 0px rgb(0 0 0 / 14%),
+    0px 1px 5px 0px rgb(0 0 0 / 12%);
+  transition: box-shadow 280ms cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin: 10px auto;
+  justify-content: space-around;
+}
+
+button:hover {
+  background: rgb(250, 134, 76);
+  box-shadow:
+    0px 2px 4px -1px rgb(0 0 0 / 20%),
+    0px 4px 5px 0px rgb(0 0 0 / 14%),
+    0px 1px 10px 0px rgb(0 0 0 / 12%);
+}
+
+#title {
+  padding: 0px;
+  font-size: 2rem;
+  color: #fafafa;
+}
+small {
+  font-style: italic;
+  margin: auto;
+}
+
+#displayDate {
+  font-size: 1.5rem;
+}
+
+p {
+  padding: 10px;
+}
+.hidden {
+  display: none;
+}
+
+/* Media Queries */
+
+@media screen and (max-width: 177px) {
+  html {
+    font-size: 6px;
+  }
+}
+
+@media (min-width: 178px) and (max-width: 264px) {
+  html {
+    font-size: 8px;
+  }
+}
+@media (min-width: 265px) and (max-width: 450px) {
+  html {
+    font-size: 12px;
+  }
+  main {
+    width: 100%;
+    max-width: 100%;
+    margin: auto;
+  }
+}
+
+@media (min-width: 451px) and (max-width: 549px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 550px) and (max-width: 600px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 1000px) and (max-width: 1300px) {
+  html {
+    font-size: 18px;
+  }
+}
+
+@media (min-width: 1301px) and (max-width: 1599px) {
+  html {
+    font-size: 20px;
+  }
+}
+
+@media (min-width: 1600px) and (max-width: 2000px) {
+  html {
+    font-size: 22px;
+  }
+}
