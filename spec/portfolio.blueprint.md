@@ -379,7 +379,7 @@ Assets Screenshots {
   // Needed for case studies. Desktop 1440 x 900 at 2x, plus one mobile view (390 x 844 at 3x).
   Mise: "capture after deploy (live app)",
   NasaApod2: "capture after build",
-  FurnitureWorldEmailer: "capture from OldSite (client branding: open question)",
+  FurnitureWorldEmailer: "capture from OldSite (client branding allowed, D24)",
   PhotographyWall: "capture from OldSite",
   CrudTodoList: "CRUD_screenshot.png (have it)",
   archive: "capture from OldSite at compile"
@@ -916,13 +916,14 @@ Pipeline LighthouseCI {
 | D21 | Domain and repo? | New repo `NicLedoux/nicledoux.dev`. The new site lives at `nicledoux.dev`; Mise at `mise.nicledoux.dev`. During the build, the new site deploys to `nicledoux.dev` (no workers.dev URL). `nicledoux.com` stays on Netlify until cutover. At cutover, every `nicledoux.com` URL returns 301 to the same path on `nicledoux.dev`, and the 2022 site lives at `nicledoux.dev/legacy/2022/`. No pop-up and no second live site. Supersedes D0 and D19. | 2026-12-11 |
 | D22 | Contact email? | `info@nicledoux.dev` (Proton Mail). The form sends there, and the mailto link uses it. | 2026-12-11 |
 | D23 | Keep `contact@nicledoux.com`? | Yes. Its forwarding moves from Namecheap to Cloudflare Email Routing on the `nicledoux.com` zone and forwards to `info@nicledoux.dev`. | 2026-12-11 |
+| D24 | Show Furniture World client branding? | Yes. The 2022 emailer is published at `/legacy/furniture-world/` and the case study may show the client's name and logos. Resolves Q1. | 2026-12-11 |
 | D19 | Branches and cutover? (superseded by D21) | `main` stays the old Netlify site until Phase 5. Phase branches merge into `react-rebuild`. CI deploys `react-rebuild` to a workers.dev test URL. Cutover: stop Netlify auto-publish first, attach the domain to the Worker, merge to `main`, move the deploy trigger to `main`, keep Netlify 1 week as a fallback. | 2026-12-11 |
 | D0 | Which branch holds the v2 work? (superseded by D21) | `react-rebuild` in `NicLedoux/NicLedoux.com` | 2026-12-11 |
 
 ## 6. Compile Gate
 
 Open questions (defaults proposed; Nic to accept or change):
-- Q1 (accepted 2026-12-11): hide Furniture World client logos and names in the case study and the legacy copy until Nic confirms.
+- Q1 (resolved by D24): Furniture World client branding may be shown.
 - Q2 (accepted 2026-12-11): no bar on the legacy site; keep it exactly as it was (D5, D11).
 
 - Q3 (resolved by D22): the form sends to `info@nicledoux.dev`.

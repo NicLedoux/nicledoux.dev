@@ -2,7 +2,8 @@
 export const SITE = {
   name: 'Nic Ledoux',
   url: 'https://nicledoux.dev',
-  pitch: "Software engineer. I build web apps that keep working when the services behind them don't.",
+  pitch:
+    "Software engineer and digital projects editor, finishing a Master's in Computer Science. From the Army to kitchens to publishing, I build tools that make the work easier.",
   role: 'Software engineer · Veteran · Photographer',
   email: 'info@nicledoux.dev',
   resume: '/NicLedouxResume.pdf',
