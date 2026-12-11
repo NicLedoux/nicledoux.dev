@@ -6,7 +6,7 @@ import path from 'node:path';
 const SRC = path.resolve('OldSite');
 const DEST = path.resolve('public/legacy/2022');
 
-// Excluded: Netlify files (D3), Level Ground (D16), Furniture World until client branding is cleared (Q1).
+// Excluded: Netlify files (D3) and Level Ground (D16). Furniture World is included (D24).
 const EXCLUDE = [
   'netlify.toml',
   'netlify',
@@ -14,7 +14,6 @@ const EXCLUDE = [
   'NicLedoux.com.code-workspace',
   path.join('assets', 'portfolio', 'NASA_apod', 'netlify'),
   path.join('assets', 'portfolio', 'LevelGround'),
-  path.join('assets', 'portfolio', 'FurnitureWorld'),
   path.join('assets', 'sass'),
   // Photo of another person; not for publication (decision 2026-12-11).
   path.join('images', 'fulls', '14.jpg'),

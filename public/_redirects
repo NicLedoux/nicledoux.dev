@@ -11,5 +11,5 @@
 /legacy/2022/assets/portfolio/photography/*  /legacy/2022/assets/portfolio/Photography/:splat  301
 # Case fix: the old index uses "thumbs/wow.jpg", the file is "thumbs/Wow.jpg".
 /legacy/2022/images/thumbs/wow.jpg  /legacy/2022/images/thumbs/Wow.jpg  301
-# Furniture World is held back until client branding is cleared (Q1). Temporary.
-/legacy/2022/assets/portfolio/FurnitureWorld/*  /work/  302
+/legacy/furniture-world/   /legacy/2022/assets/portfolio/FurnitureWorld/     301
+/legacy/furniture-world    /legacy/2022/assets/portfolio/FurnitureWorld/     301

@@ -8,6 +8,7 @@ The project uses [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Decision D24: Furniture World client branding may be shown. The 2022 emailer is published in the legacy copy. Resolves Q1.
 - Domain and repo (D21): the new site moves to a new repo `NicLedoux/nicledoux.dev` and lives at `nicledoux.dev`. Mise moves to `mise.nicledoux.dev`. At cutover, `nicledoux.com` redirects every path to `nicledoux.dev`. D0 and D19 are superseded.
 - Contact email (D22): the form and the mailto link use `info@nicledoux.dev`.
 - Photo overlay changed from 35% to a gradient with 62% behind text. Model `spec/calc/overlay_contrast.py` showed 35% fails WCAG AA on bright pixels (2.20:1).

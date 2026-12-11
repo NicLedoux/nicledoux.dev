@@ -24,6 +24,7 @@ This project uses [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- Furniture World card now links to the 2022 emailer at `/legacy/furniture-world/` (D24).
 - Wrong-case links in the 2022 site: `photography/` and `thumbs/wow.jpg`.
 
 ### Removed
