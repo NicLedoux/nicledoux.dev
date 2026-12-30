@@ -1015,7 +1015,8 @@ Security Mise {
     "M4: input limits: username 3-30 chars, password >= 12 chars, recipe fields max lengths, body size limit 100 KB",
     "M5: bcrypt cost 12",
     "M6: new JWT_SECRET (32+ random bytes) in Secret Manager; the committed one is never used",
-    "M7: demo data: a seeded demo account and a note that recipes are public"
+    "M7: demo data: a seeded demo account and a note that recipes are public",
+    "M8: before launch, replace recipe photos from other websites with photos that Nic owns or free-license photos; delete the three test copies of Kenji's Chili Paste Cubes; show a name for recipes whose author account is missing",
   ]
 }
 
