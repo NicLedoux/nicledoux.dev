@@ -1,0 +1,44 @@
+---
+// Grid of project cards. With `lead`, the first card is large and fills the full row (D31).
+import type { CollectionEntry } from 'astro:content';
+import ProjectCard from './ProjectCard.astro';
+
+interface Props {
+  projects: CollectionEntry<'projects'>[];
+  lead?: boolean;
+  /** Load the first picture at once. Use it only where that picture is the largest thing on the first screen. */
+  priority?: boolean;
+}
+
+const { projects, lead = false, priority = false } = Astro.props;
+---
+
+<ul class="cards">
+  {projects.map((project, i) => (
+    <li class:list={{ lead: lead && i === 0 }}>
+      <ProjectCard project={project} lead={lead && i === 0} priority={priority && i === 0} />
+    </li>
+  ))}
+</ul>
+
+<style>
+  .cards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-4);
+  }
+  /* Two columns at most: four cards always fill two rows. */
+  @media (min-width: 720px) {
+    .cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .cards li {
+    container-type: inline-size;
+  }
+  .lead {
+    grid-column: 1 / -1;
+  }
+</style>

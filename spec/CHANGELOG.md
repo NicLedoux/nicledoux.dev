@@ -8,6 +8,7 @@ The project uses [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Decision D31: a wider column, a large first project, and two columns of cards.
 - New Mise fix M8: clean the recipe data before launch (photos, test recipes, author names).
 - Decision D30: featured cards show a large picture. The Mise picture is from a local copy with sample recipes, until the app is live.
 - Decision D29: the work page has the photo menu. Project pages keep the top bar.

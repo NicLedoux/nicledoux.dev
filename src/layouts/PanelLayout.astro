@@ -206,7 +206,11 @@ const showLinks = current !== '/contact/';
 
   .column {
     padding: var(--space-8) var(--space-6) var(--space-12);
-    max-width: 52rem;
+    max-width: 80rem;
+  }
+  /* Plain text keeps a readable line length in the wide column. */
+  .column > :global(p) {
+    max-width: 68ch;
   }
   .column:focus {
     outline: none;

@@ -1,7 +1,7 @@
 ---
 import PanelLayout from '../../layouts/PanelLayout.astro';
 import stHelens from '../../assets/panels/mt-st-helens-meteor.jpg';
-import ProjectCard from '../../components/ProjectCard.astro';
+import ProjectGrid from '../../components/ProjectGrid.astro';
 import { getProjects } from '../../lib/projects';
 
 const featured = await getProjects('featured');
@@ -19,36 +19,13 @@ const archive = await getProjects('archive');
 >
   <h1>Work</h1>
   <h2 class="group">Featured</h2>
-  <ul class="cards">
-    {featured.map((p, i) => (
-      <li>
-        <ProjectCard project={p} priority={i === 0} />
-      </li>
-    ))}
-  </ul>
+  <ProjectGrid projects={featured} lead priority />
   <h2 class="group">Archive</h2>
-  <ul class="cards">
-    {archive.map((p) => (
-      <li>
-        <ProjectCard project={p} />
-      </li>
-    ))}
-  </ul>
+  <ProjectGrid projects={archive} />
 </PanelLayout>
 
 <style>
   .group {
     margin-top: var(--space-8);
-  }
-  .cards li {
-    container-type: inline-size;
-  }
-  .cards {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: var(--space-3);
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
   }
 </style>
