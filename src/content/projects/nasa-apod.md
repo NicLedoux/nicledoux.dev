@@ -4,7 +4,7 @@ summary: Rebuilt after NASA retired its API. Cached at the edge, with fallbacks.
 year: 2026
 stack: [Cloudflare Workers, KV, React, Astro]
 status: featured
-order: 2
+order: 3
 links:
   legacy: /legacy/nasa-apod-v1/
 ---

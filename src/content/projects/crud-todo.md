@@ -4,7 +4,7 @@ summary: Create, read, update, and delete tasks with Express and MongoDB.
 year: 2022
 stack: [Node, Express, EJS, MongoDB]
 status: archive
-order: 8
+order: 9
 thumbnail: ../../assets/projects/crud-todo.png
 thumbnailAlt: To-do list app with a title field, a content field, an Add Task button, and two tasks.
 links:

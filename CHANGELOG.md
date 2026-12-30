@@ -9,9 +9,10 @@ This project uses [Semantic Versioning](https://semver.org/).
 ### Added
 
 - Astro 7 site with React islands, TypeScript, and static output.
-- Photo panel layout for the home, about, and contact pages. The overlay is 0.62 behind text.
+- Photo panel layout for the home, about, and contact pages. The overlay is at least 0.62 behind text.
 - Full-width layout for the work page and the 404 page.
-- Project collection with 4 featured and 4 archive projects.
+- Project collection with 5 featured and 4 archive projects.
+- Homelab project card, linked to `NicLedoux/homelab` (D25).
 - Self-hosted fonts: Newsreader, Inter Tight, and IBM Plex Mono.
 - Responsive AVIF, WebP, and JPEG panel images. GPS and camera data are removed.
 - The 2022 site at `/legacy/2022/`, with `noindex` and short links.
@@ -24,8 +25,22 @@ This project uses [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- Missing space before the Instagram link on the about page.
 - Furniture World card now links to the 2022 emailer at `/legacy/furniture-world/` (D24).
 - Wrong-case links in the 2022 site: `photography/` and `thumbs/wow.jpg`.
+
+### Changed
+
+- The photo panel is now a 320 px wide menu, with the email and social links at the bottom. The introduction shows one time, on the home page (D26).
+- New bio on the home page.
+- The photo overlay is dark only behind text.
+- On phones, the photo header fills a third of the screen, not 45%.
+- The Mise card has no wake-up note until the app is deployed.
+- Dependabot pull requests skip the commit message check. Dependabot ignores TypeScript 7 until `@astrojs/check` supports it.
+
+### Security
+
+- `css-select`, `css-what`, and `domutils` use patched versions under `svgo` (5 alerts). They run only at build time.
 
 ### Removed
 
