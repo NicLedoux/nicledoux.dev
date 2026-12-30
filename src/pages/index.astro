@@ -1,6 +1,6 @@
 ---
 import PanelLayout from '../layouts/PanelLayout.astro';
-import ProjectCard from '../components/ProjectCard.astro';
+import ProjectGrid from '../components/ProjectGrid.astro';
 import { getProjects } from '../lib/projects';
 import { SITE } from '../site';
 import cholla from '../assets/panels/cholla.jpg';
@@ -25,26 +25,14 @@ const archive = await getProjects('archive');
     <h2 id="selected-work" class="section-label mono">
       Selected work
     </h2>
-    <ul class="cards">
-      {featured.map((p) => (
-        <li>
-          <ProjectCard project={p} />
-        </li>
-      ))}
-    </ul>
+    <ProjectGrid projects={featured} lead />
   </section>
 
   <section aria-labelledby="archive">
     <h2 id="archive" class="section-label mono">
       Archive
     </h2>
-    <ul class="cards">
-      {archive.map((p) => (
-        <li>
-          <ProjectCard project={p} />
-        </li>
-      ))}
-    </ul>
+    <ProjectGrid projects={archive} />
     <p class="legacy-link">
       Want the full picture? <a href="/legacy/2022/">See my 2022 site</a>.
     </p>
@@ -52,9 +40,14 @@ const archive = await getProjects('archive');
 </PanelLayout>
 
 <style>
+  h1 {
+    font-size: clamp(2rem, 1.4rem + 2.4vw, 4rem);
+  }
   .lede {
     color: var(--c-muted);
-    max-width: 48ch;
+    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.5rem);
+    line-height: 1.5;
+    max-width: 58ch;
     margin-bottom: var(--space-12);
   }
   section {
@@ -68,16 +61,6 @@ const archive = await getProjects('archive');
     text-transform: uppercase;
     color: var(--c-muted);
     margin-bottom: var(--space-4);
-  }
-  .cards li {
-    container-type: inline-size;
-  }
-  .cards {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: var(--space-3);
   }
   .legacy-link {
     margin-top: var(--space-6);
