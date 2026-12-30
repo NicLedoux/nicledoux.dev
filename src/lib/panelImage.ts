@@ -6,8 +6,8 @@ import type { ImageMetadata } from 'astro';
 export const PANEL_WIDTHS = [640, 960, 1280, 1600, 2000, 2560] as const;
 
 // Desktop (>= 960px): panel is 100vh tall -> image width about 100vh x 1.52 = 152vh.
-// Mobile: header is 45vh tall and full width -> width is max(100vw, 45vh x 1.52 = 68vh).
-export const PANEL_SIZES = '(min-width: 960px) 152vh, max(100vw, 68vh)';
+// Mobile: header is 33vh tall and full width -> width is max(100vw, 33vh x 1.52 = 50vh).
+export const PANEL_SIZES = '(min-width: 960px) 152vh, max(100vw, 50vh)';
 
 export interface PanelSource {
   type: string;

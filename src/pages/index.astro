@@ -2,6 +2,7 @@
 import PanelLayout from '../layouts/PanelLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { getProjects } from '../lib/projects';
+import { SITE } from '../site';
 import cholla from '../assets/panels/cholla.jpg';
 
 const featured = await getProjects('featured');
@@ -17,10 +18,8 @@ const archive = await getProjects('archive');
   caption="Cholla at sunset, Arizona"
   current="/"
 >
-  <h1>Hi, I'm Nic.</h1>
-  <p class="lede">
-    MS in Computer Science at Ball State University. U.S. Army veteran and former chef. Based in Flagstaff, Arizona.
-  </p>
+  <h1>Hi, I'm Nic Ledoux.</h1>
+  <p class="lede">{SITE.bio}</p>
 
   <section aria-labelledby="selected-work">
     <h2 id="selected-work" class="section-label mono">

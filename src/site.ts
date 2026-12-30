@@ -2,8 +2,7 @@
 export const SITE = {
   name: 'Nic Ledoux',
   url: 'https://nicledoux.dev',
-  pitch:
-    "Software engineer and digital projects editor, finishing a Master's in Computer Science. From the Army to kitchens to publishing, I build tools that make the work easier.",
+  bio: "I'm a software engineer and digital projects editor in Flagstaff, Arizona, finishing a Master's in Computer Science at Ball State. I took the long way here, through the Army and restaurant kitchens. When I'm not at a computer, I'm usually out photographing landscapes or stargazing.",
   role: 'Software engineer · Veteran · Photographer',
   email: 'info@nicledoux.dev',
   resume: '/NicLedouxResume.pdf',

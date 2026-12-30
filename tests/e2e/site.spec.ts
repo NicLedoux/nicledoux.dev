@@ -20,8 +20,14 @@ test.describe('layout', () => {
       await page.mouse.wheel(0, 1200);
       await page.waitForTimeout(200);
       const after = await panel.boundingBox();
-      expect(before!.width).toBeGreaterThan(1440 * 0.39);
-      expect(after!.y).toBe(before!.y);
+      expect(before!.width).toBe(320);
+      // Every line of panel text fits inside the panel's 32 px padding.
+      const textRight = await panel.evaluate((el) =>
+        Math.max(...[...el.querySelectorAll('a, .caption')].map((n) => n.getBoundingClientRect().right)),
+      );
+      expect(textRight).toBeLessThanOrEqual(320 - 32);
+      // At the page bottom, a fractional page height can move the panel by less than 1 px.
+      expect(Math.abs(after!.y - before!.y)).toBeLessThan(1);
       expect(after!.height).toBe(900);
     });
 
@@ -30,7 +36,7 @@ test.describe('layout', () => {
       await page.goto(path);
       const box = await page.locator('header.panel').boundingBox();
       expect(box!.width).toBe(320);
-      expect(box!.height).toBeGreaterThanOrEqual(640 * 0.45 - 1);
+      expect(box!.height).toBeGreaterThanOrEqual(640 * 0.33 - 1);
       await noSidewaysScroll(page);
     });
   }
@@ -108,14 +114,34 @@ test.describe('accessibility', () => {
     await context.close();
   });
 
-  test('text over the photo: overlay is >= 0.62 behind the text bands', async ({ page }) => {
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('/');
-    const bg = await page.locator('.panel-scrim').evaluate((el) => getComputedStyle(el).backgroundImage);
-    const alphas = [...bg.matchAll(/rgba\(0, 0, 0, ([\d.]+)\)/g)].map((m) => parseFloat(m[1]));
-    expect(alphas[0]).toBeGreaterThanOrEqual(0.62);
-    expect(alphas[alphas.length - 1]).toBeGreaterThanOrEqual(0.62);
-  });
+  for (const [width, height] of [
+    [1440, 900],
+    [1024, 480],
+    [390, 844],
+  ]) {
+    test(`text over the photo sits on >= 0.62 black at ${width}x${height}`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      for (const path of PANEL_PAGES) {
+        await page.goto(path);
+        const blocks = await page.evaluate(() => {
+          const alpha = (css: string) =>
+            Math.max(...[...css.matchAll(/rgba\(0, 0, 0, ([\d.]+)\)/g)].map((m) => parseFloat(m[1])));
+          const base = alpha(getComputedStyle(document.querySelector('.panel-scrim')!).backgroundColor);
+          return ['.panel-top', '.panel-bottom'].map((sel) => {
+            const before = getComputedStyle(document.querySelector(sel)!, '::before');
+            // The fade must stay outside the text block: its length equals the overhang on that side.
+            const overhang = -parseFloat(sel === '.panel-top' ? before.bottom : before.top);
+            const fade = parseFloat(before.backgroundImage.match(/([\d.]+)px\)$/)?.[1] ?? 'NaN');
+            return { black: 1 - (1 - base) * (1 - alpha(before.backgroundImage)), overhang, fade };
+          });
+        });
+        for (const b of blocks) {
+          expect(b.black, path).toBeGreaterThanOrEqual(0.62);
+          expect(b.fade, path).toBeLessThanOrEqual(b.overhang);
+        }
+      }
+    });
+  }
 });
 
 test.describe('legacy site and headers', () => {
