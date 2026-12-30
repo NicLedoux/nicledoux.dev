@@ -24,10 +24,13 @@ This project uses [Semantic Versioning](https://semver.org/).
 - `/api/apod`: a Worker that gets NASA's Astronomy Picture of the Day from the new NASA API and caches each entry in Workers KV. It shows the most recent entry when NASA fails. A cron job stores each new entry.
 - NASA Picture of the Day 2.0 at `/projects/nasa-apod/`: previous and next day, date box, arrow keys, full-size view, links to a date, and Surprise me. The Worker adds the picture and the share tags for each date.
 - Limit of 120 API requests per minute for each visitor.
+- Pictures on all project cards: screenshots of the real apps, and a diagram for the homelab.
 - Dependabot: weekly grouped updates for npm packages and GitHub Actions.
 
 ### Fixed
 
+- The Photography Wall card says that the photos come from an Unsplash collection.
+- The to-do list link in the 2022 site opens the GitHub repo. The old app is offline.
 - The resume is the current one, with no phone number. The 2022 site links to the same file, and a test checks each published PDF.
 - NASA Picture of the Day 1.0 loads pictures again. Its code did not change.
 - Missing space before the Instagram link on the about page.
@@ -36,6 +39,7 @@ This project uses [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Featured cards show a large picture: on top in a narrow column, at the side in a wide one. Archive cards keep the small picture (D30).
 - The work page has the photo menu, like the other main pages. Its photo is Mt St Helens with a meteor.
 - The photo panel is now a 320 px wide menu, with the email and social links at the bottom. The introduction shows one time, on the home page (D26).
 - New bio on the home page.

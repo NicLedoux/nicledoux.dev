@@ -5,6 +5,8 @@ year: 2026
 stack: [Cloudflare Workers, KV, React, Astro]
 status: featured
 order: 3
+thumbnail: ../../assets/projects/nasa-apod.jpg
+thumbnailAlt: "NASA Picture of the Day viewer showing Webb's First Deep Field, a black sky full of galaxies."
 links:
   page: /projects/nasa-apod/
   legacy: /legacy/nasa-apod-v1/

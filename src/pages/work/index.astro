@@ -20,9 +20,9 @@ const archive = await getProjects('archive');
   <h1>Work</h1>
   <h2 class="group">Featured</h2>
   <ul class="cards">
-    {featured.map((p) => (
+    {featured.map((p, i) => (
       <li>
-        <ProjectCard project={p} />
+        <ProjectCard project={p} priority={i === 0} />
       </li>
     ))}
   </ul>
@@ -39,6 +39,9 @@ const archive = await getProjects('archive');
 <style>
   .group {
     margin-top: var(--space-8);
+  }
+  .cards li {
+    container-type: inline-size;
   }
   .cards {
     list-style: none;
