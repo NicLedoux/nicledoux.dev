@@ -5,6 +5,8 @@ export const SITE = {
   bio: "I'm a software engineer and digital projects editor in Flagstaff, Arizona, finishing a Master's in Computer Science at Ball State. I took the long way here, through the Army and restaurant kitchens. When I'm not at a computer, I'm usually out photographing landscapes or stargazing.",
   role: 'Software engineer · Veteran · Photographer',
   email: 'info@nicledoux.dev',
+  // Turnstile site key: public, one per site. The matching secret is only in Cloudflare.
+  turnstileKey: '0x4AAAAAAHI9Ma3IuNe_SUtX',
   resume: '/NicLedouxResume.pdf',
   social: [
     { label: 'GitHub', href: 'https://github.com/NicLedoux' },

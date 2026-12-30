@@ -272,6 +272,8 @@ describe('worker entry', () => {
     ASSETS: { fetch: vi.fn(async () => new Response('asset', { status: 404 })) },
     APOD_CACHE: fakeKv({ [dateKey('2025-07-04')]: stored('2025-07-04') }),
     API_LIMIT: { limit: vi.fn(async () => ({ success })) },
+    CONTACT_LIMIT: { limit: vi.fn(async () => ({ success })) },
+    EMAIL: { send: vi.fn(async () => ({})) },
   });
   const req = (path: string, init?: RequestInit) => new Request(`https://nicledoux.dev${path}`, init);
 

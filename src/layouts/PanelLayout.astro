@@ -8,6 +8,7 @@ import { SITE, NAV } from '../site';
 interface Props {
   title: string;
   description: string;
+  noindex?: boolean;
   photo: ImageMetadata;
   photoAlt: string;
   /** CSS object-position that keeps the subject in view. */
@@ -17,7 +18,7 @@ interface Props {
   current: string;
 }
 
-const { title, description, photo, photoAlt, focus = '50% 50%', caption, current } = Astro.props;
+const { title, description, noindex, photo, photoAlt, focus = '50% 50%', caption, current } = Astro.props;
 const panel = await buildPanelImage(photo);
 // Preload only the AVIF set: every browser that supports imagesrcset preload also supports AVIF.
 const preload = [{ type: 'image/avif', srcset: panel.sources[0].srcset, sizes: panel.sizes }];
@@ -26,7 +27,7 @@ const menu = [{ label: 'Home', href: '/' }, ...NAV];
 const showLinks = current !== '/contact/';
 ---
 
-<BaseLayout title={title} description={description} preload={preload}>
+<BaseLayout title={title} description={description} noindex={noindex} preload={preload}>
   <div class="shell">
     <header class="panel" style={`--focus: ${focus}`}>
       <picture class="panel-photo">

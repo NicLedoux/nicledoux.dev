@@ -12,12 +12,16 @@ export default defineConfig({
     react(),
     sitemap({
       // The 2022 site is not for search engines (D11).
-      filter: (page) => !page.includes('/legacy/'),
+      filter: (page) => !page.includes('/legacy/') && !page.endsWith('/contact/sent/'),
     }),
   ],
   build: {
     // Inline small CSS so the first paint does not wait for a stylesheet.
     inlineStylesheets: 'auto',
+  },
+  vite: {
+    // The CSP blocks inline scripts, so small scripts must stay files. Small CSS stays inline.
+    build: { assetsInlineLimit: (file) => (/astro_type_script|type=script/.test(file) ? false : undefined) },
   },
   image: {
     // Strip metadata (GPS, camera) from every generated image.

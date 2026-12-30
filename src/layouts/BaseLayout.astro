@@ -7,13 +7,15 @@ import { SITE } from '../site';
 interface Props {
   title: string;
   description: string;
+  /** Keep the page out of search engines. */
+  noindex?: boolean;
   /** Absolute or root-relative path of the share image. */
   ogImage?: string;
   /** Preload tags for the LCP image (from PanelPhoto). */
   preload?: { srcset: string; sizes: string; type: string; media?: string }[];
 }
 
-const { title, description, ogImage = '/og-default.jpg', preload = [] } = Astro.props;
+const { title, description, noindex = false, ogImage = '/og-default.jpg', preload = [] } = Astro.props;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const fullTitle = title === SITE.name ? SITE.name : `${title} · ${SITE.name}`;
 const ogImageUrl = new URL(ogImage, SITE.url).href;
@@ -27,6 +29,7 @@ const ogImageUrl = new URL(ogImage, SITE.url).href;
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

@@ -459,8 +459,10 @@ Evidence (checked 2026-12-11):
 - DNS for nicledoux.com and nicledoux.dev is on Cloudflare (`denver`, `nicole` name servers).
 - Mail for `nicledoux.dev` goes to Proton Mail (MX `mail.protonmail.ch`, `mailsec.protonmail.ch`). The form sends to `info@nicledoux.dev` (D22).
 - Mail for `contact@nicledoux.com` uses Namecheap email forwarding (MX `eforward1-5.registrar-servers.com`, SPF `include:spf.efwd.registrar-servers.com`).
-- Constraint: Cloudflare Email Routing on a zone replaces its MX records. Do not turn on Email Routing for `nicledoux.dev`, or Proton stops getting mail (confirm in V7).
+- Constraint: Cloudflare Email Routing on a zone replaces its MX records. Do not turn on Email Routing for `nicledoux.dev`, or Proton stops getting mail.
 - A Worker sends email with the `send_email` binding. On Workers Free, it sends only to verified destination addresses. Those sends are free and do not count toward a quota.
+- V7 (resolved by D32): `nicledoux.dev` can be a sending domain without a change to its Proton MX records. Still to do after the deploy: send a test message and confirm that Proton puts it in the inbox.
+- Finding (2026-12-29): `nicledoux.dev` has two SPF records (Proton, and an old one from Namecheap). Two SPF records make SPF fail. Delete the Namecheap record.
 - Turnstile tokens are valid for 300 s and are single-use (`timeout-or-duplicate` on reuse).
 
 ```blueprint
@@ -471,21 +473,21 @@ Page ContactForm {
     name:    {type: text,  required, maxLength: 100, autocomplete: "name"},
     email:   {type: email, required, maxLength: 254, autocomplete: "email"},
     message: {type: textarea, required, minLength: 10, maxLength: 5000},
-    company: {type: text, honeypot, hidden from people and screen readers, tabindex: -1}
+    leave_blank: {type: text, honeypot (browsers can fill in a field with the name "company"), hidden from people and screen readers, tabindex: -1}
   ],
   submit: "native HTML form POST to /api/contact (no fetch, no framework)",
   turnstile: {
     mode: "managed",
-    load: "script loads when the form first gets focus or enters the viewport",
+    load: "script loads when the form first gets focus. The form is in the first screen, so a viewport rule would load it for each visitor",
     reason: "keeps LCP and TBT on /contact/ at the D17 budget"
   },
-  fallback: "the mailto link (info@nicledoux.dev) stays above the form",
+  fallback: "the mailto link (info@nicledoux.dev) stays beside the form, or below it on a narrow screen. A noscript text sends visitors without JavaScript to it",
   results: [
     success -> 303 to /contact/sent/ ("Thanks, I got your message."),
     error   -> 303 to /contact/?error=<code>; the page shows the error in a live region and keeps focus on it
   ],
   accessibility: [
-    "visible label on each field; errors linked with aria-describedby",
+    "visible label on each field; the browser reports an empty or incorrect field on that field",
     "required fields marked in text, not only by color",
     "Turnstile widget has its own accessible fallback; the mailto link is the other path"
   ]
@@ -501,15 +503,15 @@ Service ContactApi {
   steps: [
     1. reject if method != POST or Content-Type is not form-urlencoded         -> 405 / 415,
     2. reject if Origin is not the site origin                                  -> error=origin,
-    3. reject if body > 16 KB                                                   -> 413,
+    3. reject if body > 80 KB (5,000 characters can be 60 KB)                                                   -> 413,
     4. if honeypot is not empty: return the success redirect, send nothing,
     5. validate fields (trim; lengths as in ContactForm; email syntax check)    -> error=fields,
     6. rate limit: CONTACT_LIMIT per IP                                         -> error=busy,
-    7. POST siteverify {secret, response, remoteip, idempotency_key};
+    7. POST siteverify {secret, response, remoteip}, 5 s timeout;
        require success = true and hostname = the site host                      -> error=check,
     8. env.EMAIL.send({
          to: destination_address,
-         from: SENDER,   // V7: website@nicledoux.dev if a sending domain needs no MX change, else website@nicledoux.com
+         from: website@nicledoux.dev,   // D32; the binding allows only this sender
          replyTo: visitor email,
          subject: "Website contact from " + name (CR and LF removed, 80 chars max),
          text: plain text only (no html part)
@@ -533,7 +535,7 @@ Change Csp {
 }
 
 Change JsBudget {
-  "/contact/ is the one content page with JS: the Turnstile script plus <= 1 KB of loader code",
+  "/contact/ is the one content page with JS: the Turnstile script plus <= 2 KB (gzip) of form code: late load, wait for the check, error text, and draft",
   "Lighthouse targets for /contact/ do not change (D17)"
 }
 ```
@@ -552,7 +554,7 @@ Worker (Vitest with the Workers pool):
 7. A missing or failed Turnstile token returns `error=check`.
 8. A Turnstile hostname that is not the site returns `error=check`.
 9. A foreign Origin returns `error=origin`.
-10. A body over 16 KB returns 413.
+10. A body over 80 KB returns 413.
 11. GET returns 405.
 12. Over the rate limit returns `error=busy` and sends nothing.
 13. A send error returns `error=send`, and the page still shows the mailto link.
@@ -561,7 +563,7 @@ Worker (Vitest with the Workers pool):
 Browser (Playwright, Turnstile test keys):
 15. The form submits with the keyboard only and reaches `/contact/sent/`.
 16. Each error code shows a message in a live region, and focus moves to it.
-17. No Turnstile request happens before the form gets focus or scrolls into view.
+17. No Turnstile request happens before the form gets focus.
 18. axe: no serious or critical issues on `/contact/` and `/contact/sent/`, with errors shown.
 19. Lighthouse mobile on `/contact/` meets D17.
 
@@ -927,6 +929,7 @@ Pipeline LighthouseCI {
 | D29 | Which pages have the photo menu? | Home, work, about, and contact, so the menu does not move between them. Project pages and the 404 page keep the top bar: their own pictures need the width. Changes D12. | 2026-12-29 |
 | D30 | How do cards show the pictures? | Featured cards show a 16:10 picture, on top in a narrow column and at the side in a wide one. Archive cards keep the 88 px picture. At 88 px a screenshot is not readable. Mise uses a local copy with sample recipes until Phase 4. The homelab uses a diagram made from the one in its repo. | 2026-12-29 |
 | D31 | How does the main column use a wide screen? | Maximum width 80rem instead of 52rem. Existing content is larger; no new content. The first featured project is a full-width card. Other cards are in two columns, so four cards fill two rows. Paragraphs stop at 68 characters. The home page shows Nic's portrait from the 2022 site beside the introduction. | 2026-12-29 |
+| D32 | Which address sends the contact form email? | `website@nicledoux.dev`, with `nicledoux.dev` as a Cloudflare Email Sending domain. No MX change is needed (V7). The draft of a message stays in the visitor's browser until it is sent. | 2026-12-29 |
 | D19 | Branches and cutover? (superseded by D21) | `main` stays the old Netlify site until Phase 5. Phase branches merge into `react-rebuild`. CI deploys `react-rebuild` to a workers.dev test URL. Cutover: stop Netlify auto-publish first, attach the domain to the Worker, merge to `main`, move the deploy trigger to `main`, keep Netlify 1 week as a fallback. | 2026-12-11 |
 | D0 | Which branch holds the v2 work? (superseded by D21) | `react-rebuild` in `NicLedoux/NicLedoux.com` | 2026-12-11 |
 

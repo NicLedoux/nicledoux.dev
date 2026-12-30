@@ -8,6 +8,9 @@ The project uses [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Decision D32: the contact form sends from `website@nicledoux.dev`. Email Sending does not change the Proton mail records (V7).
+- Contact form design (§3h) updated to match the build: hidden field name, body limit of 80 KB, load on focus only, and form code of 2 KB or less.
+- Finding: `nicledoux.dev` has two SPF records. The old Namecheap record must go.
 - Decision D31: a wider column, a large first project, and two columns of cards.
 - New Mise fix M8: clean the recipe data before launch (photos, test recipes, author names).
 - Decision D30: featured cards show a large picture. The Mise picture is from a local copy with sample recipes, until the app is live.

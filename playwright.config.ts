@@ -10,9 +10,10 @@ export default defineConfig({
   use: { baseURL: 'http://localhost:8787' },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
+    // TURNSTILE_SECRET is Cloudflare's public test secret.
     // The seed gives the APOD page fixed entries, so the tests do not depend on NASA.
     command:
-      'node scripts/seed-test-kv.mjs && npx wrangler dev --port 8787 --log-level warn --persist-to .wrangler/test',
+      'node scripts/seed-test-kv.mjs && npx wrangler dev --port 8787 --log-level warn --persist-to .wrangler/test --var TURNSTILE_SECRET:1x0000000000000000000000000000000AA',
     url: 'http://localhost:8787',
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,
