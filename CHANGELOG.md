@@ -11,7 +11,7 @@ This project uses [Semantic Versioning](https://semver.org/).
 - Astro 7 site with React islands, TypeScript, and static output.
 - Photo panel layout for the home, about, and contact pages. The overlay is at least 0.62 behind text.
 - Full-width layout for the work page and the 404 page.
-- Project collection with 5 featured and 4 archive projects.
+- Project collection with 5 featured and 5 archive projects.
 - Homelab project card, linked to `NicLedoux/homelab` (D25).
 - Self-hosted fonts: Newsreader, Inter Tight, and IBM Plex Mono.
 - Responsive AVIF, WebP, and JPEG panel images. GPS and camera data are removed.
@@ -29,6 +29,7 @@ This project uses [Semantic Versioning](https://semver.org/).
 - The Mise card shows a pizza that Nic made and photographed.
 - Contact form at `/contact/` with a spam check, a limit of 5 messages per minute for each visitor, and a "message sent" page. The Worker emails each message and stores nothing. The email link stays.
 - Dependabot: weekly grouped updates for npm packages and GitHub Actions.
+- Mise 1.0, the class version, in the archive. It links to its release on GitHub, and the featured card is now Mise 2.0.
 
 ### Fixed
 
