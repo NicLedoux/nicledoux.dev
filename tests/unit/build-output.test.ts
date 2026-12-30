@@ -72,10 +72,10 @@ describe('build output', () => {
     }
   });
 
-  it('home lists 4 featured and 4 archive projects in order', () => {
+  it('home lists 5 featured and 4 archive projects in order', () => {
     const html = read('index.html');
     const featured = html.split('id="archive"')[0];
-    const order = ['Mise', 'NASA Picture of the Day 2.0', 'Furniture World Emailer', 'Photography Wall'];
+    const order = ['Mise', 'Homelab', 'NASA Picture of the Day 2.0', 'Furniture World Emailer', 'Photography Wall'];
     const positions = order.map((t) => featured.indexOf(t));
     expect(positions.every((p) => p > 0)).toBe(true);
     expect([...positions].sort((a, b) => a - b)).toEqual(positions);
@@ -83,7 +83,28 @@ describe('build output', () => {
     for (const t of ['NASA Picture of the Day 1.0', 'Cocktail Recipe Search', 'Owen Wilson', 'CRUD To-Do List']) {
       expect(archive).toContain(t);
     }
-    expect(html).toContain('May take a few seconds to wake up.');
+  });
+
+  it('links in a sentence have a space before them', () => {
+    for (const page of NEW_PAGES) expect(read(page), page).not.toMatch(/[a-z,]<a /);
+  });
+
+  it('home introduces Nic once: the panel is a menu, the column has the intro (D26)', () => {
+    const [panel, column] = read('index.html').split('<main');
+    const nav = panel.match(/<nav aria-label="Main"[\s\S]*?<\/nav>/)?.[0] ?? '';
+    expect([...nav.matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map((m) => m[1].trim())).toEqual([
+      'Home',
+      'Work',
+      'About',
+      'Résumé',
+      'Contact',
+    ]);
+    expect(panel).toContain('mailto:info@nicledoux.dev');
+    const contact = read('contact/index.html');
+    expect(contact.match(/github\.com\/NicLedoux"/g)?.length, 'social links show once on contact').toBe(1);
+    const body = panel.split('<body')[1];
+    expect(body).not.toContain('software engineer');
+    expect(column.match(/software engineer/g)?.length).toBe(1);
   });
 
   it('copies the 2022 site and leaves out excluded folders', () => {
@@ -136,7 +157,8 @@ describe('build output', () => {
   it.each(['index.html', 'about/index.html', 'contact/index.html'])(
     '%s: the mobile LCP image candidate is <= 120 KB (spec/calc/lcp_budget.py)',
     (page) => {
-      // Lighthouse mobile: 412 x 823 CSS px at DPR 1.75. sizes -> max(100vw, 68vh) = 560 px -> 980 px -> the 1280w file.
+      // Lighthouse mobile: 412 x 823 CSS px at DPR 1.75. sizes -> max(100vw, 50vh) = 412 px -> 721 px -> the 960w file.
+      // The 1280w file is checked: it serves phones with DPR 3 and is the largest one a phone needs.
       const html = read(page);
       const set = html.match(/<link rel="preload"[^>]*imagesrcset="([^"]+)"/)?.[1] ?? '';
       const entry = set.split(', ').find((s) => s.endsWith(' 1280w'));

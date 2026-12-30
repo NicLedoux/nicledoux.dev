@@ -276,7 +276,7 @@ Tests MiseDeploy {
 
 ```blueprint
 Collection Projects {
-  featured: [Mise, NasaApod2, FurnitureWorldEmailer, PhotographyWall],
+  featured: [Mise, Homelab, NasaApod2, FurnitureWorldEmailer, PhotographyWall],
   archive:  [NasaApod1, CocktailSearch, WowOwenWilson, CrudTodoList],
   removed:  [LevelGround],   // D16: a theme, not Nic's own project
 
@@ -293,6 +293,7 @@ Collection Projects {
     NasaApod2: "rebuilt as a React island (B6, B7), case study compares it with 1.0",
     NasaApod1: "original 2022 app, unchanged, at /legacy/nasa-apod-v1/; it calls the same /api/apod",
     Mise: "card links to mise.nicledoux.dev",
+    Homelab: "card links to github.com/NicLedoux/homelab (sanitized configs and docs); case study in Phase 3",
     CrudTodoList: {
       page: "case study only; no live app",
       repo: "github.com/NicLedoux/CRUD_ToDoTasks-Demo",
@@ -313,11 +314,11 @@ Collection Projects {
 ```blueprint
 Layout PhotoPanel {
   desktop (>= 960 px): {
-    left:  "fixed panel, 40% width, full viewport height: one landscape photo; overlay >= 0.62 black behind text, lighter (0.25) where no text sits",
-    left_content: [name (serif), one-line pitch, nav (Work, About, Resume, Contact), social links, photo caption],
+    left:  "fixed panel, 20rem (320 px) wide, a little wider than its text, full viewport height: one landscape photo; overlay >= 0.62 black behind text, lighter (0.25) where no text sits",
+    left_content: [menu (serif: Home, Work, About, Resume, Contact), email and social links (not on contact), photo credit],   // D26: a menu, no name or pitch
     right: "scrolling work column, light background, project cards with thumbnail, title, year, one line, stack"
   },
-  mobile (< 960 px): "photo becomes a header (about 45vh); nav collapses; work column follows",
+  mobile (< 960 px): "photo becomes a header (about 33vh) with the menu in one row; no hamburger button (D26); work column follows",
   type: {
     display: "Newsreader (serif): name and headings",
     body:    "Inter Tight: text and UI",
@@ -332,7 +333,7 @@ Layout PhotoPanel {
     "no themed props (see feedback: professional over costume)",
     "text on the photo meets WCAG AA contrast (4.5:1) after the dark overlay",
     // Model: spec/calc/overlay_contrast.py. Worst case (white pixel): 0.35 -> 2.20:1 (fail); 0.565 is the minimum; 0.62 used.
-    "overlay is a gradient: text bands at 0.62, the open middle band at 0.25"
+    "overlay: 0.25 on the whole photo; each text block adds 0.5 behind itself, so text sits on 0.625"
   ]
 }
 
@@ -426,7 +427,7 @@ Legacy Site2022 {
 ```blueprint
 Tests SiteDesign {
   1.  >= 960 px: photo panel stays fixed; work column scrolls.
-  2.  < 960 px: photo header about 45vh; nav collapses; no sideways scroll at 320 px.
+  2.  < 960 px: photo header about 33vh; menu in one row; no sideways scroll at 320 px.
   3.  Project pages have no photo panel; hero screenshot or live app is above the fold at 1440 x 900.
   4.  Home lists 4 featured projects in order; archive lists 4 (NASA 1.0, Cocktail Search, Wow, CRUD To-Do).
   5.  Featured cards show thumbnail, title, year, one line, stack; Mise card says it may take a few seconds to wake up.
@@ -917,6 +918,8 @@ Pipeline LighthouseCI {
 | D22 | Contact email? | `info@nicledoux.dev` (Proton Mail). The form sends there, and the mailto link uses it. | 2026-12-11 |
 | D23 | Keep `contact@nicledoux.com`? | Yes. Its forwarding moves from Namecheap to Cloudflare Email Routing on the `nicledoux.com` zone and forwards to `info@nicledoux.dev`. | 2026-12-11 |
 | D24 | Show Furniture World client branding? | Yes. The 2022 emailer is published at `/legacy/furniture-world/` and the case study may show the client's name and logos. Resolves Q1. | 2026-12-11 |
+| D25 | Show the homelab? | Yes. Featured, second after Mise. It shows infrastructure and security work that no other project shows. | 2026-12-29 |
+| D26 | What is the photo panel for? | It is the menu. The name and pitch show one time, in the home column. The email is with the social links. The panel is 20rem wide, not 40%. | 2026-12-29 |
 | D19 | Branches and cutover? (superseded by D21) | `main` stays the old Netlify site until Phase 5. Phase branches merge into `react-rebuild`. CI deploys `react-rebuild` to a workers.dev test URL. Cutover: stop Netlify auto-publish first, attach the domain to the Worker, merge to `main`, move the deploy trigger to `main`, keep Netlify 1 week as a fallback. | 2026-12-11 |
 | D0 | Which branch holds the v2 work? (superseded by D21) | `react-rebuild` in `NicLedoux/NicLedoux.com` | 2026-12-11 |
 

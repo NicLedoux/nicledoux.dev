@@ -8,6 +8,8 @@ The project uses [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Decision D26: the photo panel is a menu, 20rem wide instead of 40%. The name and pitch show one time, in the home column. The overlay follows the text blocks.
+- Decision D25: the homelab is a featured project, second after Mise.
 - Decision D24: Furniture World client branding may be shown. The 2022 emailer is published in the legacy copy. Resolves Q1.
 - Domain and repo (D21): the new site moves to a new repo `NicLedoux/nicledoux.dev` and lives at `nicledoux.dev`. Mise moves to `mise.nicledoux.dev`. At cutover, `nicledoux.com` redirects every path to `nicledoux.dev`. D0 and D19 are superseded.
 - Contact email (D22): the form and the mailto link use `info@nicledoux.dev`.
