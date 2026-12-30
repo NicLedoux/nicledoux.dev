@@ -29,7 +29,7 @@ const { projects, lead = false, priority = false } = Astro.props;
     display: grid;
     gap: var(--space-4);
   }
-  /* Two columns at most: four cards always fill two rows. */
+  /* Two columns at most, so the text of each card has room. */
   @media (min-width: 720px) {
     .cards {
       grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -56,7 +56,7 @@ describe('build output', () => {
   it('every project card has a picture with alt text (D30)', () => {
     for (const page of ['index.html', 'work/index.html']) {
       const cards = read(page).match(/<article class="card[\s\S]*?<\/article>/g) ?? [];
-      expect(cards, page).toHaveLength(9);
+      expect(cards, page).toHaveLength(10);
       for (const card of cards) expect(card, page).toMatch(/<img [^>]*alt="[^"]{10,}"/);
     }
   });
@@ -120,15 +120,21 @@ describe('build output', () => {
     }
   });
 
-  it('home lists 5 featured and 4 archive projects in order', () => {
+  it('home lists 5 featured and 5 archive projects in order', () => {
     const html = read('index.html');
     const featured = html.split('id="archive"')[0];
-    const order = ['Mise', 'Homelab', 'NASA Picture of the Day 2.0', 'Furniture World Emailer', 'Photography Wall'];
+    const order = ['Mise 2.0', 'Homelab', 'NASA Picture of the Day 2.0', 'Furniture World Emailer', 'Photography Wall'];
     const positions = order.map((t) => featured.indexOf(t));
     expect(positions.every((p) => p > 0)).toBe(true);
     expect([...positions].sort((a, b) => a - b)).toEqual(positions);
     const archive = html.split('id="archive"')[1];
-    for (const t of ['NASA Picture of the Day 1.0', 'Cocktail Recipe Search', 'Owen Wilson', 'CRUD To-Do List']) {
+    for (const t of [
+      'Mise 1.0',
+      'NASA Picture of the Day 1.0',
+      'Cocktail Recipe Search',
+      'Owen Wilson',
+      'CRUD To-Do List',
+    ]) {
       expect(archive).toContain(t);
     }
   });
