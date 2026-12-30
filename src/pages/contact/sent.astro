@@ -1,0 +1,25 @@
+---
+import PanelLayout from '../../layouts/PanelLayout.astro';
+import tetonBarn from '../../assets/panels/teton-barn.jpg';
+---
+
+<PanelLayout
+  title="Message sent"
+  description="Your message to Nic Ledoux was sent."
+  noindex
+  photo={tetonBarn}
+  photoAlt="A weathered wooden barn below the snow-covered Teton peaks at dawn."
+  focus="38% 55%"
+  caption="Barn below the Tetons, Wyoming"
+  current="/contact/"
+>
+  <h1>Thanks, I got your message.</h1>
+  <p>I'll reply to the email address you gave me.</p>
+  <p>
+    <a href="/work/">See my work</a> or <a href="/">go back home</a>.
+  </p>
+</PanelLayout>
+
+<script>
+  import '../../contact/sent';
+</script>

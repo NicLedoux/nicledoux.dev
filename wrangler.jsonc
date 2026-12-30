@@ -17,7 +17,19 @@
   "workers_dev": false,
   // No id: the first deploy creates the namespace, and later deploys reuse it.
   "kv_namespaces": [{ "binding": "APOD_CACHE" }],
-  "ratelimits": [{ "name": "API_LIMIT", "namespace_id": "1001", "simple": { "limit": 120, "period": 60 } }],
+  "ratelimits": [
+    { "name": "API_LIMIT", "namespace_id": "1001", "simple": { "limit": 120, "period": 60 } },
+    { "name": "CONTACT_LIMIT", "namespace_id": "1002", "simple": { "limit": 5, "period": 60 } },
+  ],
+  // The contact form. It can only send from this address to this address (spec §3h).
+  // The TURNSTILE_SECRET secret is set in the Cloudflare dashboard.
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "destination_address": "info@nicledoux.dev",
+      "allowed_sender_addresses": ["website@nicledoux.dev"],
+    },
+  ],
   // Hourly from about midnight to noon US Eastern. Runs after a success do nothing.
   "triggers": { "crons": ["15 4-17 * * *"] },
   "observability": { "enabled": true },

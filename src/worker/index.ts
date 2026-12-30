@@ -1,5 +1,6 @@
 // Worker for nicledoux.dev. Static files are served first; only /api/*, the APOD 2.0 page, and missing pages come here.
 import { shareTags } from '../apod/share';
+import { handleContact, type EmailSender } from './contact';
 import { errorResponse, handleApod, loadPageData, prefillToday, type KvStore } from './apod';
 
 // The parts of the Workers runtime that this file uses.
@@ -13,10 +14,18 @@ declare class HTMLRewriter {
   transform(response: Response): Response;
 }
 
+interface Limiter {
+  limit(options: { key: string }): Promise<{ success: boolean }>;
+}
+
 interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
   APOD_CACHE: KvStore;
-  API_LIMIT: { limit(options: { key: string }): Promise<{ success: boolean }> };
+  API_LIMIT: Limiter;
+  CONTACT_LIMIT: Limiter;
+  EMAIL: EmailSender;
+  /** Set in the Cloudflare dashboard, never in this repo. */
+  TURNSTILE_SECRET?: string;
 }
 
 const PAGE = '/projects/nasa-apod/';
@@ -71,6 +80,8 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     if (url.pathname === PAGE) return apodPage(request, url, env);
+    if (url.pathname === '/api/contact')
+      return handleContact(request, { email: env.EMAIL, limiter: env.CONTACT_LIMIT, secret: env.TURNSTILE_SECRET });
     if (url.pathname !== '/api/apod') return env.ASSETS.fetch(request);
 
     if (request.method !== 'GET' && request.method !== 'HEAD') {

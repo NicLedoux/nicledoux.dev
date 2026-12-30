@@ -27,6 +27,7 @@ This project uses [Semantic Versioning](https://semver.org/).
 - Nic's portrait beside the introduction on the home page.
 - Pictures on all project cards: screenshots of the real apps, and a diagram for the homelab.
 - The Mise card shows a pizza that Nic made and photographed.
+- Contact form at `/contact/` with a spam check, a limit of 5 messages per minute for each visitor, and a "message sent" page. The Worker emails each message and stores nothing. The email link stays.
 - Dependabot: weekly grouped updates for npm packages and GitHub Actions.
 
 ### Fixed

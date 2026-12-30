@@ -8,8 +8,9 @@ import { gzipSync } from 'node:zlib';
 
 const DIST = path.resolve('dist');
 const CONTENT_PAGES = ['index.html', 'about/index.html', 'contact/index.html', 'work/index.html', '404.html'];
+const SENT_PAGE = 'contact/sent/index.html';
 const APOD_PAGE = 'projects/nasa-apod/index.html';
-const NEW_PAGES = [...CONTENT_PAGES, APOD_PAGE];
+const NEW_PAGES = [...CONTENT_PAGES, SENT_PAGE, APOD_PAGE];
 
 function read(rel: string): string {
   return readFileSync(path.join(DIST, rel), 'utf8');
@@ -66,7 +67,27 @@ describe('build output', () => {
   });
 
   it('new pages ship no JavaScript (D17 budget: 0 KB on content pages)', () => {
-    for (const page of CONTENT_PAGES) expect(read(page), page).not.toMatch(/<script/);
+    for (const page of CONTENT_PAGES.filter((p) => !p.startsWith('contact/')))
+      expect(read(page), page).not.toMatch(/<script/);
+  });
+
+  it('small stylesheets are in the page, so the first paint does not wait', () => {
+    for (const page of [...CONTENT_PAGES, SENT_PAGE]) expect(read(page), page).not.toMatch(/<link rel="stylesheet"/);
+  });
+
+  it('the contact form has a live spam check key, not a test key (§3h)', () => {
+    expect(read('contact/index.html')).toMatch(/data-sitekey="0x[\w-]{20,}"/);
+  });
+
+  it('the contact pages load one script file of 2 KB gzip or less, and no inline code (§3h)', () => {
+    for (const page of ['contact/index.html', SENT_PAGE]) {
+      const scripts = [...read(page).matchAll(/<script([^>]*)>([^<]*)/g)];
+      expect(scripts, page).toHaveLength(1);
+      expect(scripts[0][2], page).toBe('');
+      const src = scripts[0][1].match(/src="\/([^"]+)"/)![1];
+      expect(read(src), page).not.toMatch(/\bimport\b/);
+      expect(gzipSync(read(src)).length, page).toBeLessThanOrEqual(2048);
+    }
   });
 
   it('the APOD page loads one script file of 75 KB gzip or less, and no inline code (D28)', () => {
