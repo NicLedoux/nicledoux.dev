@@ -11,7 +11,7 @@ const { project, headingLevel = 'h3' } = Astro.props;
 const { title, summary, year, stack, thumbnail, thumbnailAlt, links, note } = project.data;
 const Heading = headingLevel;
 // Phase 3 adds case-study pages; until then the card links to the best available target.
-const href = links.live ?? links.legacy ?? links.code;
+const href = links.page ?? links.live ?? links.legacy ?? links.code;
 ---
 
 <article class="card">

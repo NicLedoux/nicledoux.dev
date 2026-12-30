@@ -4,9 +4,12 @@ import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { gzipSync } from 'node:zlib';
 
 const DIST = path.resolve('dist');
-const NEW_PAGES = ['index.html', 'about/index.html', 'contact/index.html', 'work/index.html', '404.html'];
+const CONTENT_PAGES = ['index.html', 'about/index.html', 'contact/index.html', 'work/index.html', '404.html'];
+const APOD_PAGE = 'projects/nasa-apod/index.html';
+const NEW_PAGES = [...CONTENT_PAGES, APOD_PAGE];
 
 function read(rel: string): string {
   return readFileSync(path.join(DIST, rel), 'utf8');
@@ -55,7 +58,23 @@ describe('build output', () => {
   });
 
   it('new pages ship no JavaScript (D17 budget: 0 KB on content pages)', () => {
-    for (const page of NEW_PAGES) expect(read(page), page).not.toMatch(/<script/);
+    for (const page of CONTENT_PAGES) expect(read(page), page).not.toMatch(/<script/);
+  });
+
+  it('the APOD page loads one script file of 75 KB gzip or less, and no inline code (D28)', () => {
+    const scripts = [...read(APOD_PAGE).matchAll(/<script([^>]*)>([^<]*)/g)];
+    const code = scripts.filter((s) => !s[1].includes('application/json'));
+    expect(code).toHaveLength(1);
+    expect(code[0][2]).toBe('');
+    const seen = new Set<string>();
+    const add = (file: string) => {
+      if (seen.has(file)) return;
+      seen.add(file);
+      for (const m of read(`_astro/${file}`).matchAll(/["']\.\/([\w.-]+\.js)["']/g)) add(m[1]);
+    };
+    add(code[0][1].match(/src="\/_astro\/([^"]+)"/)![1]);
+    const bytes = [...seen].reduce((sum, f) => sum + gzipSync(read(`_astro/${f}`)).length, 0);
+    expect(bytes).toBeLessThanOrEqual(75 * 1024);
   });
 
   it('every internal link on new pages resolves (directly or by a redirect)', () => {
@@ -163,7 +182,7 @@ describe('build output', () => {
     for (const line of out.trim().split('\n')) expect(line.replace(/[\t-]/g, '').trim()).toBe('');
   });
 
-  it.each(['index.html', 'about/index.html', 'contact/index.html'])(
+  it.each(['index.html', 'work/index.html', 'about/index.html', 'contact/index.html'])(
     '%s: the mobile LCP image candidate is <= 120 KB (spec/calc/lcp_budget.py)',
     (page) => {
       // Lighthouse mobile: 412 x 823 CSS px at DPR 1.75. sizes -> max(100vw, 50vh) = 412 px -> 721 px -> the 960w file.

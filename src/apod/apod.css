@@ -1,0 +1,225 @@
+/* The dark stage has a fixed shape, so the page does not move while pictures load. */
+.apod-stage {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  max-height: 74vh;
+  width: 100%;
+  background: #000;
+  color: var(--c-panel-text);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+#apod-root:not([data-ready]) {
+  min-height: 100vh;
+}
+.apod-stage > video,
+.apod-stage > iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.apod-picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: zoom-in;
+}
+.apod-picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity 200ms;
+}
+.apod-picture img:not(.is-loaded, .apod-tiny) {
+  opacity: 0;
+}
+.apod-tiny {
+  filter: blur(12px);
+}
+.apod-stage[aria-busy='true'] > :not(.apod-spinner) {
+  opacity: 0.45;
+  transition: opacity 150ms 150ms;
+}
+.apod-picture:focus-visible {
+  outline: 3px solid var(--c-panel-text);
+  outline-offset: -5px;
+}
+.apod-hint {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  border-radius: 4px;
+  background: rgb(0 0 0 / 0.72);
+  font: var(--step--1) var(--font-body);
+}
+.apod-spinner {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 2rem;
+  height: 2rem;
+  border: 3px solid rgb(255 255 255 / 0.25);
+  border-top-color: var(--c-panel-text);
+  border-radius: 50%;
+  opacity: 0;
+  animation:
+    apod-spin 900ms linear infinite,
+    apod-appear 150ms 300ms forwards;
+}
+@keyframes apod-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes apod-appear {
+  to {
+    opacity: 1;
+  }
+}
+
+.apod-message {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  padding: var(--space-4);
+  text-align: center;
+  text-wrap: balance;
+}
+.apod-message > div {
+  max-width: 26rem;
+}
+.apod-message a {
+  color: inherit;
+}
+.apod-message .apod-button {
+  display: block;
+  margin: var(--space-4) auto 0;
+}
+
+.apod-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 var(--space-8);
+}
+.apod-surprise {
+  margin-left: auto;
+}
+.apod-button,
+#apod-date {
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  background: var(--c-card);
+  color: var(--c-text);
+  border: 1px solid #8b877d; /* 3.3:1 on --c-bg */
+  border-radius: var(--radius);
+}
+.apod-button {
+  font: 500 var(--step-0) var(--font-body);
+  cursor: pointer;
+}
+.apod-button:hover,
+#apod-date:hover {
+  border-color: var(--c-accent);
+}
+.apod-button[aria-disabled='true'] {
+  color: var(--c-muted);
+  border-color: var(--c-border);
+  background: none;
+  cursor: default;
+}
+
+.apod-notice {
+  padding: var(--space-2) var(--space-4);
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+}
+.apod-text,
+.apod-about {
+  max-width: 42rem;
+}
+.apod-date {
+  margin-bottom: var(--space-1);
+  color: var(--c-muted);
+}
+.apod-explanation {
+  margin-bottom: var(--space-4);
+}
+.apod-credit {
+  color: var(--c-muted);
+}
+.apod-text a,
+.apod-credit {
+  overflow-wrap: anywhere;
+}
+.apod-about {
+  margin-top: var(--space-12);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--c-border);
+}
+
+.apod-full {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: #000;
+  color: var(--c-panel-text);
+  cursor: zoom-out;
+}
+.apod-full img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.apod-full img[hidden] {
+  display: none;
+}
+.apod-full .apod-button {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+}
+.apod-full p {
+  position: absolute;
+  bottom: var(--space-4);
+  left: var(--space-4);
+  margin: 0;
+  padding: var(--space-1) var(--space-3);
+  background: rgb(0 0 0 / 0.72);
+}
+
+@media (max-width: 599px) {
+  .apod-stage {
+    aspect-ratio: 1;
+  }
+  .apod-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .apod-controls form {
+    grid-row: 2;
+  }
+  .apod-controls form input {
+    width: 100%;
+  }
+  .apod-surprise {
+    margin-left: 0;
+  }
+}

@@ -2,8 +2,8 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const PANEL_PAGES = ['/', '/about/', '/contact/'];
-const ALL_PAGES = [...PANEL_PAGES, '/work/'];
+const PANEL_PAGES = ['/', '/work/', '/about/', '/contact/'];
+const ALL_PAGES = [...PANEL_PAGES, '/projects/nasa-apod/'];
 
 async function noSidewaysScroll(page: Page) {
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -41,9 +41,9 @@ test.describe('layout', () => {
     });
   }
 
-  test('/work/ has no photo panel and no sideways scroll at 320 px', async ({ page }) => {
+  test('/projects/nasa-apod/ has no photo panel and no sideways scroll at 320 px', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
-    await page.goto('/work/');
+    await page.goto('/projects/nasa-apod/');
     await expect(page.locator('header.panel')).toHaveCount(0);
     await noSidewaysScroll(page);
   });

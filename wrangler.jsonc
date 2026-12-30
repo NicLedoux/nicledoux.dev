@@ -8,7 +8,7 @@
     "directory": "./dist",
     "binding": "ASSETS",
     // Without this, a browser that opens /api/apod directly gets the 404 page.
-    "run_worker_first": ["/api/*"],
+    "run_worker_first": ["/api/*", "/projects/nasa-apod/"],
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash",
   },
@@ -17,7 +17,7 @@
   "workers_dev": false,
   // No id: the first deploy creates the namespace, and later deploys reuse it.
   "kv_namespaces": [{ "binding": "APOD_CACHE" }],
-  "ratelimits": [{ "name": "API_LIMIT", "namespace_id": "1001", "simple": { "limit": 60, "period": 60 } }],
+  "ratelimits": [{ "name": "API_LIMIT", "namespace_id": "1001", "simple": { "limit": 120, "period": 60 } }],
   // Hourly from about midnight to noon US Eastern. Runs after a success do nothing.
   "triggers": { "crons": ["15 4-17 * * *"] },
   "observability": { "enabled": true },

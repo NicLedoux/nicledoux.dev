@@ -1,5 +1,6 @@
 ---
-import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro';
+import PanelLayout from '../../layouts/PanelLayout.astro';
+import stHelens from '../../assets/panels/mt-st-helens-meteor.jpg';
 import ProjectCard from '../../components/ProjectCard.astro';
 import { getProjects } from '../../lib/projects';
 
@@ -7,9 +8,13 @@ const featured = await getProjects('featured');
 const archive = await getProjects('archive');
 ---
 
-<CaseStudyLayout
+<PanelLayout
   title="Work"
   description="Projects by Nic Ledoux: full-stack apps, edge APIs, HTML email, and early web projects."
+  photo={stHelens}
+  photoAlt="Snow-covered Mount St. Helens at night, under Orion and a meteor."
+  focus="60% 50%"
+  caption="Meteor, Mt St Helens"
   current="/work/"
 >
   <h1>Work</h1>
@@ -29,7 +34,7 @@ const archive = await getProjects('archive');
       </li>
     ))}
   </ul>
-</CaseStudyLayout>
+</PanelLayout>
 
 <style>
   .group {

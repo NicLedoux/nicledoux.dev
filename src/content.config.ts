@@ -17,6 +17,7 @@ const projects = defineCollection({
       thumbnailAlt: z.string().optional(),
       links: z
         .object({
+          page: z.string().startsWith('/projects/').optional(),
           live: z.string().url().optional(),
           code: z.string().url().optional(),
           legacy: z.string().startsWith('/legacy/').optional(),
