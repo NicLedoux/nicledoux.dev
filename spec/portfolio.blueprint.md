@@ -461,7 +461,7 @@ Evidence (checked 2026-12-11):
 - Mail for `contact@nicledoux.com` uses Namecheap email forwarding (MX `eforward1-5.registrar-servers.com`, SPF `include:spf.efwd.registrar-servers.com`).
 - Constraint: Cloudflare Email Routing on a zone replaces its MX records. Do not turn on Email Routing for `nicledoux.dev`, or Proton stops getting mail.
 - A Worker sends email with the `send_email` binding. On Workers Free, it sends only to verified destination addresses. Those sends are free and do not count toward a quota.
-- V7 (resolved by D32): `nicledoux.dev` can be a sending domain without a change to its Proton MX records. Still to do after the deploy: send a test message and confirm that Proton puts it in the inbox.
+- V7 (resolved by D32): `nicledoux.dev` can be a sending domain without a change to its Proton MX records. Nic sent a message with the live form on 2026-12-29, and it works.
 - Finding (2026-12-29): `nicledoux.dev` has two SPF records (Proton, and an old one from Namecheap). Two SPF records make SPF fail. Delete the Namecheap record.
 - Turnstile tokens are valid for 300 s and are single-use (`timeout-or-duplicate` on reuse).
 

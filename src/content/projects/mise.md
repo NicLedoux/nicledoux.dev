@@ -1,6 +1,6 @@
 ---
 title: Mise
-summary: Recipe sharing with live likes and server-side rendering.
+summary: Recipe sharing with live new-recipe alerts and server-side rendering.
 year: 2026
 stack: [React, Express, MongoDB, Node, Socket.IO, Cloud Run]
 status: featured

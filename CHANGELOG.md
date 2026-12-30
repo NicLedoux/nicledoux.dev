@@ -32,6 +32,7 @@ This project uses [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- The Mise card describes the live part correctly: alerts for new recipes, not live likes.
 - The Photography Wall card says that the photos come from an Unsplash collection.
 - The to-do list link in the 2022 site opens the GitHub repo. The old app is offline.
 - The resume is the current one, with no phone number. The 2022 site links to the same file, and a test checks each published PDF.
