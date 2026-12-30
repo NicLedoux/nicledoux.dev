@@ -21,10 +21,13 @@ This project uses [Semantic Versioning](https://semver.org/).
 - ESLint, Prettier, commitlint, husky, and lint-staged.
 - Build-output tests (Vitest), browser and axe tests (Playwright), and Lighthouse CI.
 - GitHub Actions pipeline: checks on each PR and push; deploy to `nicledoux.dev` on push to `main` through the `production` environment. Actions are pinned to commit SHAs.
+- `/api/apod`: a Worker that gets NASA's Astronomy Picture of the Day from the new NASA API and caches each entry in Workers KV. It shows the most recent entry when NASA fails. A cron job stores each new entry.
+- Limit of 60 API requests per minute for each visitor.
 - Dependabot: weekly grouped updates for npm packages and GitHub Actions.
 
 ### Fixed
 
+- NASA Picture of the Day 1.0 loads pictures again. Its code did not change.
 - Missing space before the Instagram link on the about page.
 - Furniture World card now links to the 2022 emailer at `/legacy/furniture-world/` (D24).
 - Wrong-case links in the 2022 site: `photography/` and `thumbs/wow.jpg`.

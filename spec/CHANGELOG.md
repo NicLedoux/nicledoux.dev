@@ -8,6 +8,8 @@ The project uses [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Decision D27: details of the APOD Worker found during the build (media types, today before NASA posts, cron times, rate limit, error body).
+- Finding: NASA lost the pictures of many early entries. In a sample of 400 entries, all 25 from 1995 and 12 of 25 from 1996 have only a generic thumbnail.
 - Decision D26: the photo panel is a menu, 20rem wide instead of 40%. The name and pitch show one time, in the home column. The overlay follows the text blocks.
 - Decision D25: the homelab is a featured project, second after Mise.
 - Decision D24: Furniture World client branding may be shown. The 2022 emailer is published in the legacy copy. Resolves Q1.

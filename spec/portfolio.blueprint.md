@@ -675,7 +675,7 @@ Adapter ApodNormalize {
   // The Worker maps apod-basic to the legacy field shape (Contract ApiApod).
   date:        "unchanged (YYYY-MM-DD)",
   title:       "unchanged",
-  media_type:  "image | video | other",
+  media_type:  "image | video | other",   // NASA also sends "iframe" (D27)
   url: {
     image: hdurl,
     video: "first <video>/<source> src (.mp4) or <iframe> src (YouTube/Vimeo) from basic_html",
@@ -920,6 +920,7 @@ Pipeline LighthouseCI {
 | D24 | Show Furniture World client branding? | Yes. The 2022 emailer is published at `/legacy/furniture-world/` and the case study may show the client's name and logos. Resolves Q1. | 2026-12-11 |
 | D25 | Show the homelab? | Yes. Featured, second after Mise. It shows infrastructure and security work that no other project shows. | 2026-12-29 |
 | D26 | What is the photo panel for? | It is the menu. The name and pitch show one time, in the home column. The email is with the social links. The panel is 20rem wide, not 40%. | 2026-12-29 |
+| D27 | APOD Worker details found during the build? | `iframe` entries become `video` only for YouTube and Vimeo, else `other`. Before NASA posts today's entry, the Worker returns the newest one (`latest`). A date one day ahead returns today, for visitors east of New York. The cron job runs each hour from 04:15 to 17:15 UTC and stops after a success. A Worker rate limit (60 per minute per IP) protects `/api/apod`; the zone rule is still for Mise. Error bodies have `title` and `explanation`, so 1.0 shows them. Largest entry measured: 5.5 KB, so the full archive is at most 64 MB (6.4% of the KV limit). The image resize route ships with the 2.0 viewer. | 2026-12-29 |
 | D19 | Branches and cutover? (superseded by D21) | `main` stays the old Netlify site until Phase 5. Phase branches merge into `react-rebuild`. CI deploys `react-rebuild` to a workers.dev test URL. Cutover: stop Netlify auto-publish first, attach the domain to the Worker, merge to `main`, move the deploy trigger to `main`, keep Netlify 1 week as a fallback. | 2026-12-11 |
 | D0 | Which branch holds the v2 work? (superseded by D21) | `react-rebuild` in `NicLedoux/NicLedoux.com` | 2026-12-11 |
 

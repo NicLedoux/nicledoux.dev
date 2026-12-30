@@ -1,16 +1,24 @@
 {
   // Cloudflare Workers config for nicledoux.dev (spec §3, D3, D21).
-  // Phase 1: static assets only. Phase 2 adds the Worker script ("main"), KV, and the contact form bindings.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "nicledoux",
   "compatibility_date": "2026-12-01",
+  "main": "src/worker/index.ts",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    // Without this, a browser that opens /api/apod directly gets the 404 page.
+    "run_worker_first": ["/api/*"],
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash",
   },
   // The site is served only on the custom domain. No second public copy on workers.dev.
   "routes": [{ "pattern": "nicledoux.dev", "custom_domain": true }],
   "workers_dev": false,
+  // No id: the first deploy creates the namespace, and later deploys reuse it.
+  "kv_namespaces": [{ "binding": "APOD_CACHE" }],
+  "ratelimits": [{ "name": "API_LIMIT", "namespace_id": "1001", "simple": { "limit": 60, "period": 60 } }],
+  // Hourly from about midnight to noon US Eastern. Runs after a success do nothing.
+  "triggers": { "crons": ["15 4-17 * * *"] },
   "observability": { "enabled": true },
 }
