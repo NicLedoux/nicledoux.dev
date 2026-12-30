@@ -18,7 +18,8 @@ const EXCLUDE = [
   // Photo of another person; not for publication (decision 2026-12-11).
   path.join('images', 'fulls', '14.jpg'),
   path.join('images', 'PhotoThumbs', '14.jpg'),
-  // Old resume with a phone number; nothing links to it.
+  // Old resumes with a phone number. The first one redirects to the current resume (_redirects).
+  path.join('assets', 'NicLedouxResume.pdf'),
   path.join('assets', 'oldNicLedouxResume.pdf'),
 ];
 
