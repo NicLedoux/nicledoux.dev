@@ -22,7 +22,8 @@ This project uses [Semantic Versioning](https://semver.org/).
 - Build-output tests (Vitest), browser and axe tests (Playwright), and Lighthouse CI.
 - GitHub Actions pipeline: checks on each PR and push; deploy to `nicledoux.dev` on push to `main` through the `production` environment. Actions are pinned to commit SHAs.
 - `/api/apod`: a Worker that gets NASA's Astronomy Picture of the Day from the new NASA API and caches each entry in Workers KV. It shows the most recent entry when NASA fails. A cron job stores each new entry.
-- Limit of 60 API requests per minute for each visitor.
+- NASA Picture of the Day 2.0 at `/projects/nasa-apod/`: previous and next day, date box, arrow keys, full-size view, links to a date, and Surprise me. The Worker adds the picture and the share tags for each date.
+- Limit of 120 API requests per minute for each visitor.
 - Dependabot: weekly grouped updates for npm packages and GitHub Actions.
 
 ### Fixed
@@ -34,6 +35,7 @@ This project uses [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- The work page has the photo menu, like the other main pages. Its photo is Mt St Helens with a meteor.
 - The photo panel is now a 320 px wide menu, with the email and social links at the bottom. The introduction shows one time, on the home page (D26).
 - New bio on the home page.
 - The photo overlay is dark only behind text.

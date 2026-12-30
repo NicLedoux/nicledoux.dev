@@ -1,5 +1,6 @@
 // GET /api/apod: NASA's Astronomy Picture of the Day, cached in Workers KV (spec §4a-4c).
-import { addDays, easternToday, FIRST_DATE, isRealDate } from './dates';
+import { addDays, easternToday, FIRST_DATE, isRealDate } from '../apod/dates';
+import type { ApodPageData } from '../apod/pageData';
 import { normalize, type ApodEntry, type NasaEntry } from './normalize';
 
 const UPSTREAM = 'https://science.nasa.gov/wp-json/wp/v2/apod-basic';
@@ -27,7 +28,9 @@ export interface ApodDeps {
   timeoutMs?: number;
 }
 
-type Source = 'cache' | 'nasa' | 'latest' | 'random';
+export type Source = 'cache' | 'nasa' | 'latest' | 'random';
+type Lookup =
+  { status: 200; entry: ApodEntry; source: Source } | { status: 400 | 404 | 503; error: string; date: string | null };
 type Upstream = { status: 'ok'; entry: ApodEntry } | { status: 'missing' } | { status: 'failed' };
 
 function json(body: unknown, status: number, headers: Record<string, string>): Response {
@@ -129,50 +132,70 @@ async function randomCached(kv: KvStore): Promise<ApodEntry | null> {
   }
 }
 
-const unavailable = (date: string) =>
-  errorResponse(503, 'NASA is not answering right now. Try again in a few minutes.', date, RETRY_AFTER_SECONDS);
+const unavailable = (date: string): Lookup => ({
+  status: 503,
+  error: 'NASA is not answering right now. Try again in a few minutes.',
+  date,
+});
 
-export async function handleApod(url: URL, deps: ApodDeps): Promise<Response> {
+/** Finds one entry. No date means today. */
+async function lookUp(asked: string | null, today: string, deps: ApodDeps): Promise<Lookup> {
   const { kv } = deps;
-  const today = easternToday(deps.now ?? new Date());
-
-  if (url.searchParams.get('random') === '1') {
-    const entry = await randomCached(kv);
-    return entry ? entryResponse(entry, 'random', today) : unavailable(today);
-  }
-
-  const asked = url.searchParams.get('date') ?? today;
-  if (!isRealDate(asked)) return errorResponse(400, 'Use a real date, written as YYYY-MM-DD.');
+  const invalid = (error: string, date: string | null = null): Lookup => ({ status: 400, error, date });
+  if (asked !== null && !isRealDate(asked)) return invalid('Use a real date, written as YYYY-MM-DD.');
   // Visitors east of New York can already be on the next calendar day. Give them today's entry.
-  if (asked < FIRST_DATE || asked > addDays(today, 1))
-    return errorResponse(400, `Pick a date from ${FIRST_DATE} to today.`, asked);
-  const date = asked > today ? today : asked;
+  if (asked && (asked < FIRST_DATE || asked > addDays(today, 1)))
+    return invalid(`Pick a date from ${FIRST_DATE} to today.`, asked);
+  const date = !asked || asked > today ? today : asked;
 
   const cached = await read(kv, DATE_PREFIX + date);
-  if (cached) return entryResponse(cached, 'cache', today);
+  if (cached) return { status: 200, entry: cached, source: 'cache' };
 
   const result = await askNasaForDate(date, deps);
   if (result.status === 'ok') {
     await save(kv, result.entry, date === today);
-    return entryResponse(result.entry, 'nasa', today);
+    return { status: 200, entry: result.entry, source: 'nasa' };
   }
   if (date !== today)
     return result.status === 'missing'
-      ? errorResponse(404, 'NASA has no entry for this date.', date)
+      ? { status: 404, error: 'NASA has no entry for this date.', date }
       : unavailable(date);
 
   // Today: show the most recent entry instead of an error.
   const latest = await read(kv, LATEST_KEY);
-  if (result.status === 'failed' || latest?.date === addDays(today, -1))
-    return latest ? entryResponse(latest, 'latest', today) : unavailable(date);
+  const fallback: Lookup = latest ? { status: 200, entry: latest, source: 'latest' } : unavailable(date);
+  if (result.status === 'failed' || latest?.date === addDays(today, -1)) return fallback;
 
   // NASA has not posted today's entry yet, and the cache is behind: ask for NASA's newest one.
   const newest = await askNasa('?per_page=1', deps);
-  if (newest.status === 'ok') {
-    await save(kv, newest.entry, true);
-    return entryResponse(newest.entry, 'latest', today);
+  if (newest.status !== 'ok') return fallback;
+  await save(kv, newest.entry, true);
+  return { status: 200, entry: newest.entry, source: 'latest' };
+}
+
+export async function handleApod(url: URL, deps: ApodDeps): Promise<Response> {
+  const today = easternToday(deps.now ?? new Date());
+  let found: Lookup;
+  if (url.searchParams.get('random') === '1') {
+    const entry = await randomCached(deps.kv);
+    found = entry ? { status: 200, entry, source: 'random' } : unavailable(today);
+  } else {
+    found = await lookUp(url.searchParams.get('date'), today, deps);
   }
-  return latest ? entryResponse(latest, 'latest', today) : unavailable(date);
+  if (found.status === 200) return entryResponse(found.entry, found.source, today);
+  return errorResponse(found.status, found.error, found.date, found.status === 503 ? RETRY_AFTER_SECONDS : undefined);
+}
+
+/** Data for the first view of the 2.0 page, so the browser does not need a second request. */
+export async function loadPageData(url: URL, deps: ApodDeps): Promise<ApodPageData | null> {
+  const today = easternToday(deps.now ?? new Date());
+  const asked = url.searchParams.get('date');
+  let found = await lookUp(asked, today, deps);
+  const badDate = found.status === 400;
+  if (badDate) found = await lookUp(null, today, deps);
+  if (found.status === 200) return { entry: found.entry, latest: found.source === 'latest', badDate };
+  if (found.status === 404) return { gap: found.date! };
+  return null;
 }
 
 /** Cron job: store today's entry before the first visitor asks. A later run tries again after a failure. */

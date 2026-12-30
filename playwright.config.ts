@@ -10,7 +10,9 @@ export default defineConfig({
   use: { baseURL: 'http://localhost:8787' },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
-    command: 'npx wrangler dev --port 8787 --log-level warn',
+    // The seed gives the APOD page fixed entries, so the tests do not depend on NASA.
+    command:
+      'node scripts/seed-test-kv.mjs && npx wrangler dev --port 8787 --log-level warn --persist-to .wrangler/test',
     url: 'http://localhost:8787',
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,

@@ -360,12 +360,13 @@ Layout CaseStudy {
 }
 
 Assets PanelPhotos {
-  // The photo panel appears only on identity pages: home, about, contact (D12).
+  // The photo panel appears on the main pages: home, work, about, contact (D12, D29).
   // Originals received 2026-12-11, in the repo root. Move to src/assets/panels/ at compile.
   home:    { file: "Cholla.jpg",       size: "5000 x 3295", crop_focus: "center (sun)" },
   about:   { file: "MtHodSunrise.jpg", size: "4000 x 2666", crop_focus: "center (peak)" },
   contact: { file: "TetnonBarn.jpg",   size: "5000 x 3307", crop_focus: "left of center (barn under peaks)" },  // confirmed 2026-12-11
-  spare:   ["MesaArch.jpg 6237 x 4158", "GreenRiver.jpg 5811 x 3874", "MtStHelens_Meteor.jpg 3300 x 2550"],
+  work:    { file: "MtStHelens_Meteor.jpg", size: "3300 x 2550", crop_focus: "right of center (peak and meteor)" },  // D29
+  spare:   ["MesaArch.jpg 6237 x 4158", "GreenRiver.jpg 5811 x 3874"],
 
   sharpness (spec/calc/photo_panel_resolution.py): "all six <= 1.13x upscale at 2560 x 1440 Retina -> sharp",
   metadata: "no capture date, no camera, no GPS; Copyright tag present (good)",
@@ -717,7 +718,7 @@ Rule ApodImageLoading {
   step 2 (screen size): "<img srcset> of resized widths 480 / 960 / 1600 (AVIF/WebP); the browser picks by layout width x DPR",
   sizes: "(min-width: 1100px) 1000px, 100vw",
   step 3 (on request): "full-size hdurl only in the HD view",
-  hd prefetch: "start loading hdurl on hover (>= 150 ms) or keyboard focus of the image; never on touch screens or Save-Data",
+  hd prefetch: "none (D28)",
   not used: "loading the full original in the background for everyone (2-6 MB per date; hurts phones, data plans, and LCP)",
   fade: "cross-fade from placeholder to image in 200 ms; none with prefers-reduced-motion"
 }
@@ -732,6 +733,7 @@ Rule BrowserCache {
 Rule ImageWeight {
   // hdurl images are large. 2.0 shows them with loading=lazy, width/height set, and a blurred thumbnail first.
   V4 (checked 2026-12-11): "Cloudflare Images Free plan: 5,000 unique transformations/month; over the limit, new ones return error 9422, no charge",
+  // Superseded by D28: NASA's resizer is used.
   route: "GET /api/apod/image?date=YYYY-MM-DD&w=480|960|1600|og -> Worker fetch(hdurl, {cf: {image: {width, format: auto, quality: 80}}})",
   budget (spec/calc/apod_cache_size.py): "daily entries use 124/month; visitors can open about 1,219 other dates/month",
   over limit or error: "redirect to the 1280 rendition, else the original hdurl (slower, still works)"
@@ -867,7 +869,7 @@ Standard Performance {
   // NASA hdurl as-is (2,680 KB, other origin) -> about 14,400 ms. Resizing (V4) is required.
   budgets: {
     LCP image (mobile panel or APOD image): "<= 120 KB",
-    JavaScript per page: "0 KB on content pages; <= 60 KB gzip on the APOD page (React island)",
+    JavaScript per page: "0 KB on content pages; <= 75 KB gzip on the APOD page (D28)",
     CSS: "<= 20 KB gzip, critical CSS inlined",
     fonts: "<= 90 KB woff2 total; self-hosted, latin subset, font-display: swap; preload the body font only",
     HTML: "<= 30 KB gzip"
@@ -920,7 +922,9 @@ Pipeline LighthouseCI {
 | D24 | Show Furniture World client branding? | Yes. The 2022 emailer is published at `/legacy/furniture-world/` and the case study may show the client's name and logos. Resolves Q1. | 2026-12-11 |
 | D25 | Show the homelab? | Yes. Featured, second after Mise. It shows infrastructure and security work that no other project shows. | 2026-12-29 |
 | D26 | What is the photo panel for? | It is the menu. The name and pitch show one time, in the home column. The email is with the social links. The panel is 20rem wide, not 40%. | 2026-12-29 |
-| D27 | APOD Worker details found during the build? | `iframe` entries become `video` only for YouTube and Vimeo, else `other`. Before NASA posts today's entry, the Worker returns the newest one (`latest`). A date one day ahead returns today, for visitors east of New York. The cron job runs each hour from 04:15 to 17:15 UTC and stops after a success. A Worker rate limit (60 per minute per IP) protects `/api/apod`; the zone rule is still for Mise. Error bodies have `title` and `explanation`, so 1.0 shows them. Largest entry measured: 5.5 KB, so the full archive is at most 64 MB (6.4% of the KV limit). The image resize route ships with the 2.0 viewer. | 2026-12-29 |
+| D27 | APOD Worker details found during the build? | `iframe` entries become `video` only for YouTube and Vimeo, else `other`. Before NASA posts today's entry, the Worker returns the newest one (`latest`). A date one day ahead returns today, for visitors east of New York. The cron job runs each hour from 04:15 to 17:15 UTC and stops after a success. A Worker rate limit (120 per minute per IP) protects `/api/apod`; the zone rule is still for Mise. Error bodies have `title` and `explanation`, so 1.0 shows them. Largest entry measured: 5.5 KB, so the full archive is at most 64 MB (6.4% of the KV limit). The image resize route was dropped (D28). | 2026-12-29 |
+| D28 | How does the 2.0 viewer get and show pictures? | NASA's own resizer (`/dynamicimage/assets/...?w=`) replaces the Cloudflare Images route `/api/apod/image`. It answered 45 of 45 sampled pictures at 4 sizes, in 0.2 s median. If it fails, the viewer uses the original. The page is `/projects/nasa-apod/`. The Worker puts the entry, the picture, and the share tags in the HTML; React starts with `createRoot`, not an Astro island, because the CSP does not allow inline scripts. JavaScript budget for this page: 75 KB gzip (React DOM is 67 KB). LCP limit for this page: 2,200 ms (measured 2,020 ms; the picture is on another host). Surprise me picks a date from 2003 on, because NASA lost many older pictures; saved entries are the fallback. Full size loads only on click, not on hover. | 2026-12-29 |
+| D29 | Which pages have the photo menu? | Home, work, about, and contact, so the menu does not move between them. Project pages and the 404 page keep the top bar: their own pictures need the width. Changes D12. | 2026-12-29 |
 | D19 | Branches and cutover? (superseded by D21) | `main` stays the old Netlify site until Phase 5. Phase branches merge into `react-rebuild`. CI deploys `react-rebuild` to a workers.dev test URL. Cutover: stop Netlify auto-publish first, attach the domain to the Worker, merge to `main`, move the deploy trigger to `main`, keep Netlify 1 week as a fallback. | 2026-12-11 |
 | D0 | Which branch holds the v2 work? (superseded by D21) | `react-rebuild` in `NicLedoux/NicLedoux.com` | 2026-12-11 |
 

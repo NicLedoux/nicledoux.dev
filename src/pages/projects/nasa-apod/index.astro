@@ -1,0 +1,45 @@
+---
+// NASA Picture of the Day 2.0 (spec §4b, §4e). The Worker adds the picture data and share tags.
+import CaseStudyLayout from '../../../layouts/CaseStudyLayout.astro';
+import '../../../apod/apod.css';
+---
+
+<CaseStudyLayout
+  title="NASA Picture of the Day"
+  description="Browse NASA's Astronomy Picture of the Day back to 1995. Saved copies keep it working when NASA is down."
+  current="/work/"
+>
+  <h1>NASA Picture of the Day</h1>
+  <script type="application/json" id="apod-data" is:inline></script>
+  <div id="apod-root">
+    <div class="apod-stage">
+      <span class="apod-spinner"></span>
+    </div>
+    <noscript>
+      <p>
+        The viewer needs JavaScript. You can also see{' '}
+        <a href="https://science.nasa.gov/apod/">today's picture on NASA</a>.
+      </p>
+    </noscript>
+  </div>
+  <section class="apod-about">
+    <h2>Why there's a 2.0</h2>
+    <p>
+      I built the first version in 2022. It asked NASA for the picture every time somebody opened the page. Then NASA
+      retired that API, and my app went blank.
+    </p>
+    <p>
+      This version saves a copy of each entry the first time somebody opens it, so NASA only gets asked once per date.
+      In my first test, a new date took 1.3 seconds and a saved one took 0.2. If NASA is down, you get the most recent
+      saved entry instead of an empty page.
+    </p>
+    <p>
+      The <a href="/legacy/nasa-apod-v1/">first version</a> still runs. It works off the same saved entries, and I
+      didn't have to change its code.
+    </p>
+  </section>
+</CaseStudyLayout>
+
+<script>
+  import '../../../apod/main';
+</script>

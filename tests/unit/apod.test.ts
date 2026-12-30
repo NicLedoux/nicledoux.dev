@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { errorResponse, handleApod, prefillToday, type KvStore } from '../../src/worker/apod';
-import { easternToday } from '../../src/worker/dates';
+import { easternToday } from '../../src/apod/dates';
 import worker from '../../src/worker/index';
 import { normalize, sanitizeHtml, type NasaEntry } from '../../src/worker/normalize';
 

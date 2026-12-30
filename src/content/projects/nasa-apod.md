@@ -6,6 +6,7 @@ stack: [Cloudflare Workers, KV, React, Astro]
 status: featured
 order: 3
 links:
+  page: /projects/nasa-apod/
   legacy: /legacy/nasa-apod-v1/
 ---
 
