@@ -11,5 +11,7 @@
 /legacy/2022/assets/portfolio/photography/*  /legacy/2022/assets/portfolio/Photography/:splat  301
 # Case fix: the old index uses "thumbs/wow.jpg", the file is "thumbs/Wow.jpg".
 /legacy/2022/images/thumbs/wow.jpg  /legacy/2022/images/thumbs/Wow.jpg  301
+# One copy of the resume, so an old one cannot stay public.
+/legacy/2022/assets/NicLedouxResume.pdf  /NicLedouxResume.pdf  301
 /legacy/furniture-world/   /legacy/2022/assets/portfolio/FurnitureWorld/     301
 /legacy/furniture-world    /legacy/2022/assets/portfolio/FurnitureWorld/     301

@@ -145,6 +145,15 @@ describe('build output', () => {
     expect(existsSync(path.join(DIST, 'NicLedouxResume.pdf'))).toBe(true);
   });
 
+  it('no published PDF has a phone number', () => {
+    const pdfs = readdirSync(DIST, { recursive: true, encoding: 'utf8' }).filter((f) => /\.pdf$/i.test(f));
+    expect(pdfs).toEqual(['NicLedouxResume.pdf']);
+    const text = execFileSync('pdftotext', [path.join(DIST, pdfs[0]), '-'], { encoding: 'utf8' });
+    // Not printed on failure, so a number cannot get into the CI log.
+    expect(/\(?\d{3}\)?[\s.-]{0,3}\d{3}[\s.-]{0,3}\d{4}/.test(text), 'phone number found').toBe(false);
+    expect(text).toContain('info@NicLedoux.dev');
+  });
+
   it('generated images have no GPS or camera metadata', () => {
     const imgs = readdirSync(path.join(DIST, '_astro'))
       .filter((f) => /\.(jpe?g|webp|avif)$/.test(f))
