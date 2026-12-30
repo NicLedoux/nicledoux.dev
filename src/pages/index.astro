@@ -1,8 +1,10 @@
 ---
+import { Image } from 'astro:assets';
 import PanelLayout from '../layouts/PanelLayout.astro';
 import ProjectGrid from '../components/ProjectGrid.astro';
 import { getProjects } from '../lib/projects';
 import { SITE } from '../site';
+import portrait from '../assets/nic-ledoux.jpg';
 import cholla from '../assets/panels/cholla.jpg';
 
 const featured = await getProjects('featured');
@@ -18,8 +20,18 @@ const archive = await getProjects('archive');
   caption="Cholla at sunset, Arizona"
   current="/"
 >
-  <h1>Hi, I'm Nic Ledoux.</h1>
-  <p class="lede">{SITE.bio}</p>
+  <div class="intro">
+    <h1>Hi, I'm Nic Ledoux.</h1>
+    <Image
+      class="portrait"
+      src={portrait}
+      alt="Nic Ledoux, smiling, with glasses and a short beard."
+      widths={[144, 216, 440, 660]}
+      sizes="(min-width: 720px) 220px, 72px"
+      loading="eager"
+    />
+    <p class="lede">{SITE.bio}</p>
+  </div>
 
   <section aria-labelledby="selected-work">
     <h2 id="selected-work" class="section-label mono">
@@ -40,15 +52,49 @@ const archive = await getProjects('archive');
 </PanelLayout>
 
 <style>
+  /* Phone: a small portrait beside the name. Wide: a large one beside the whole introduction. */
+  .intro {
+    display: grid;
+    grid-template: 'photo name' auto 'lede lede' auto / 72px minmax(0, 1fr);
+    column-gap: var(--space-4);
+    align-items: center;
+    margin-bottom: var(--space-12);
+  }
+  .portrait {
+    grid-area: photo;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 1px solid var(--c-border);
+  }
+  .intro h1 {
+    grid-area: name;
+    margin: 0;
+  }
+  @media (min-width: 720px) {
+    .intro {
+      grid-template: 'name photo' auto 'lede photo' auto / minmax(0, 54rem) 220px;
+      justify-content: space-between;
+      column-gap: var(--space-12);
+    }
+    .intro h1 {
+      align-self: end;
+    }
+    .lede {
+      align-self: start;
+    }
+  }
   h1 {
     font-size: clamp(2rem, 1.4rem + 2.4vw, 4rem);
   }
   .lede {
+    grid-area: lede;
     color: var(--c-muted);
     font-size: clamp(1.125rem, 1rem + 0.5vw, 1.5rem);
     line-height: 1.5;
     max-width: 58ch;
-    margin-bottom: var(--space-12);
+    margin: var(--space-4) 0 0;
   }
   section {
     margin-bottom: var(--space-12);

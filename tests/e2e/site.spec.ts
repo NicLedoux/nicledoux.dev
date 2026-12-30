@@ -236,3 +236,16 @@ test.describe('APOD', () => {
     expect(await missing.text()).toContain('<html');
   });
 });
+
+for (const width of [320, 390, 768, 1440]) {
+  test(`the home introduction uses the available width at ${width} px (D31)`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    const intro = (await page.locator('.intro').boundingBox())!;
+    const bio = (await page.locator('.intro .lede').boundingBox())!;
+    const portrait = (await page.getByAltText(/^Nic Ledoux, smiling/).boundingBox())!;
+    expect(bio.width).toBeGreaterThan(intro.width * (width < 720 ? 0.95 : 0.55));
+    expect(Math.abs(portrait.width - portrait.height)).toBeLessThan(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  });
+}

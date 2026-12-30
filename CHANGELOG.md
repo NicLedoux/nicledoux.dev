@@ -24,6 +24,7 @@ This project uses [Semantic Versioning](https://semver.org/).
 - `/api/apod`: a Worker that gets NASA's Astronomy Picture of the Day from the new NASA API and caches each entry in Workers KV. It shows the most recent entry when NASA fails. A cron job stores each new entry.
 - NASA Picture of the Day 2.0 at `/projects/nasa-apod/`: previous and next day, date box, arrow keys, full-size view, links to a date, and Surprise me. The Worker adds the picture and the share tags for each date.
 - Limit of 120 API requests per minute for each visitor.
+- Nic's portrait beside the introduction on the home page.
 - Pictures on all project cards: screenshots of the real apps, and a diagram for the homelab.
 - The Mise card shows a pizza that Nic made and photographed.
 - Dependabot: weekly grouped updates for npm packages and GitHub Actions.
