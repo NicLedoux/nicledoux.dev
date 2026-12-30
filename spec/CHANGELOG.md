@@ -8,6 +8,7 @@ The project uses [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Decision D30: featured cards show a large picture. The Mise picture is from a local copy with sample recipes, until the app is live.
 - Decision D29: the work page has the photo menu. Project pages keep the top bar.
 - Decision D28: the 2.0 viewer uses NASA's image resizer. The Cloudflare Images route is dropped. New JavaScript and LCP limits for this page.
 - Decision D27: details of the APOD Worker found during the build (media types, today before NASA posts, cron times, rate limit, error body).

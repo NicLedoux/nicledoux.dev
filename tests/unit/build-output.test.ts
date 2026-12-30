@@ -52,6 +52,14 @@ describe('build output', () => {
     }
   });
 
+  it('every project card has a picture with alt text (D30)', () => {
+    for (const page of ['index.html', 'work/index.html']) {
+      const cards = read(page).match(/<article class="card[\s\S]*?<\/article>/g) ?? [];
+      expect(cards, page).toHaveLength(9);
+      for (const card of cards) expect(card, page).toMatch(/<img [^>]*alt="[^"]{10,}"/);
+    }
+  });
+
   it('page titles are unique', () => {
     const titles = NEW_PAGES.map((p) => read(p).match(/<title>([^<]+)<\/title>/)?.[1]);
     expect(new Set(titles).size).toBe(titles.length);

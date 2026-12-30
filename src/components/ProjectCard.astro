@@ -5,18 +5,32 @@ import { Image } from 'astro:assets';
 interface Props {
   project: CollectionEntry<'projects'>;
   headingLevel?: 'h2' | 'h3';
+  /** Load the picture at once. Use it only for the first card on a page. */
+  priority?: boolean;
 }
 
-const { project, headingLevel = 'h3' } = Astro.props;
-const { title, summary, year, stack, thumbnail, thumbnailAlt, links, note } = project.data;
+const { project, headingLevel = 'h3', priority = false } = Astro.props;
+const { title, summary, year, stack, status, thumbnail, thumbnailAlt, links, note } = project.data;
 const Heading = headingLevel;
 // Phase 3 adds case-study pages; until then the card links to the best available target.
+const featured = status === 'featured';
+const picture = featured
+  ? { widths: [360, 720, 1080], sizes: '(min-width: 48rem) 22rem, 92vw' }
+  : { widths: [176, 352], sizes: '88px' };
 const href = links.page ?? links.live ?? links.legacy ?? links.code;
 ---
 
-<article class="card">
+<article class:list={['card', { featured }]}>
   <div class="thumb" aria-hidden={thumbnail ? undefined : 'true'}>
-    {thumbnail && <Image src={thumbnail} alt={thumbnailAlt ?? ''} widths={[176, 352]} sizes="176px" loading="lazy" />}
+    {thumbnail && (
+      <Image
+        src={thumbnail}
+        alt={thumbnailAlt ?? ''}
+        {...picture}
+        loading={priority ? 'eager' : 'lazy'}
+        fetchpriority={priority ? 'high' : 'auto'}
+      />
+    )}
   </div>
   <div class="body">
     <div class="head">
@@ -43,6 +57,20 @@ const href = links.page ?? links.live ?? links.legacy ?? links.code;
     border: 1px solid var(--c-border);
     border-radius: var(--radius);
   }
+  /* Featured: the picture is on top. In a wide column it moves to the side. */
+  .featured {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    height: 100%;
+  }
+  .featured .thumb {
+    aspect-ratio: 16 / 10;
+  }
+  @container (min-width: 34rem) {
+    .featured {
+      grid-template-columns: 17rem minmax(0, 1fr);
+    }
+  }
   .card:has(a:hover) {
     border-color: var(--c-accent);
   }
@@ -50,6 +78,7 @@ const href = links.page ?? links.live ?? links.legacy ?? links.code;
     aspect-ratio: 4 / 3;
     border-radius: 4px;
     background: var(--c-border);
+    border: 1px solid var(--c-border);
     overflow: hidden;
   }
   .thumb :global(img) {
