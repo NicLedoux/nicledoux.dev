@@ -27,6 +27,7 @@ This project uses [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- The resume is the current one, with no phone number. The 2022 site links to the same file, and a test checks each published PDF.
 - NASA Picture of the Day 1.0 loads pictures again. Its code did not change.
 - Missing space before the Instagram link on the about page.
 - Furniture World card now links to the 2022 emailer at `/legacy/furniture-world/` (D24).
