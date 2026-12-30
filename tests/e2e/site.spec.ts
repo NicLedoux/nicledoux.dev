@@ -200,3 +200,39 @@ test.describe('legacy site and headers', () => {
     expect(await r.text()).toContain('Page not found');
   });
 });
+
+// Uses fixed API answers, so the test does not depend on NASA (spec §4d, tests 15, 18, 19, 22, 25).
+test.describe('APOD', () => {
+  const MEDIA = 'https://assets.science.nasa.gov/test';
+  const base = { date: '2026-12-29', title: 'Test entry', explanation: 'About it.', copyright: 'Ann Lee' };
+  const cases = [
+    { name: 'picture', body: { media_type: 'image', url: `${MEDIA}/a.jpg`, hdurl: `${MEDIA}/a.jpg` }, shows: 'img' },
+    { name: 'video file', body: { media_type: 'video', url: `${MEDIA}/a.mp4` }, shows: '#videoContainer' },
+    {
+      name: 'YouTube video',
+      body: { media_type: 'video', url: 'https://www.youtube-nocookie.com/embed/abc' },
+      shows: '#iframeContainer',
+    },
+    { name: 'lost picture', body: { media_type: 'other', url: 'https://science.nasa.gov/x/' }, shows: null },
+  ];
+  for (const { name, body, shows } of cases)
+    test(`1.0 shows a ${name} on open`, async ({ page }) => {
+      await page.route(/nasa\.gov|youtube/, (route) => route.fulfill({ status: 200, body: '' }));
+      await page.route('**/api/apod*', (route) => route.fulfill({ json: { ...base, ...body } }));
+      await page.goto('/legacy/nasa-apod-v1/');
+      await expect(page.locator('#title')).toHaveText('Test entry');
+      await expect(page.locator('#displayDate')).toHaveText('Tuesday, December 29, 2026');
+      for (const box of ['img', '#videoContainer', '#iframeContainer'])
+        if (box === shows) await expect(page.locator(box).first()).not.toHaveClass(/hidden/);
+        else await expect(page.locator(box).first()).toHaveClass(/hidden/);
+    });
+
+  test('the API answers in the browser, and bad dates get a clear error', async ({ request }) => {
+    const res = await request.get('/api/apod?date=2026-13-40', { headers: { 'Sec-Fetch-Mode': 'navigate' } });
+    expect(res.status()).toBe(400);
+    expect((await res.json()).error).toContain('YYYY-MM-DD');
+    const missing = await request.get('/no-such-page/');
+    expect(missing.status()).toBe(404);
+    expect(await missing.text()).toContain('<html');
+  });
+});
