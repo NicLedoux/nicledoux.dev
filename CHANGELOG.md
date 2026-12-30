@@ -25,6 +25,7 @@ This project uses [Semantic Versioning](https://semver.org/).
 - NASA Picture of the Day 2.0 at `/projects/nasa-apod/`: previous and next day, date box, arrow keys, full-size view, links to a date, and Surprise me. The Worker adds the picture and the share tags for each date.
 - Limit of 120 API requests per minute for each visitor.
 - Pictures on all project cards: screenshots of the real apps, and a diagram for the homelab.
+- The Mise card shows a pizza that Nic made and photographed.
 - Dependabot: weekly grouped updates for npm packages and GitHub Actions.
 
 ### Fixed
