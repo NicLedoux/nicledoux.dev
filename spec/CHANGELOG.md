@@ -8,6 +8,8 @@ The project uses [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Decision D34: project cards have Demo and Code links.
+- Decision D33: the logo links home, and the menu has no Home link.
 - Decision D32: the contact form sends from `website@nicledoux.dev`. Email Sending does not change the Proton mail records (V7).
 - Contact form design (§3h) updated to match the build: hidden field name, body limit of 80 KB, load on focus only, and form code of 2 KB or less.
 - Finding: `nicledoux.dev` has two SPF records. The old Namecheap record must go.

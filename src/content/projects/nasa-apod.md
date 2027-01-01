@@ -10,6 +10,7 @@ thumbnailAlt: "NASA Picture of the Day viewer showing Webb's First Deep Field, a
 links:
   page: /projects/nasa-apod/
   legacy: /legacy/nasa-apod-v1/
+  code: https://github.com/NicLedoux/nicledoux.dev/tree/main/src/worker
 ---
 
 Case study and live viewer in Phase 2.

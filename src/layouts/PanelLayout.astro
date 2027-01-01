@@ -22,7 +22,6 @@ const { title, description, noindex, photo, photoAlt, focus = '50% 50%', caption
 const panel = await buildPanelImage(photo);
 // Preload only the AVIF set: every browser that supports imagesrcset preload also supports AVIF.
 const preload = [{ type: 'image/avif', srcset: panel.sources[0].srcset, sizes: panel.sizes }];
-const menu = [{ label: 'Home', href: '/' }, ...NAV];
 // The contact page shows the email and social links in its main column.
 const showLinks = current !== '/contact/';
 ---
@@ -49,12 +48,12 @@ const showLinks = current !== '/contact/';
       <div class="panel-scrim" aria-hidden="true"></div>
 
       <div class="panel-top">
-        <a class="logo" href="/">
+        <a class="logo" href="/" aria-current={current === '/' ? 'page' : undefined}>
           <img src="/favicon.svg" width="56" height="56" alt={`${SITE.name}, home`} />
         </a>
         <nav aria-label="Main">
           <ul>
-            {menu.map((item) => (
+            {NAV.map((item) => (
               <li>
                 <a href={item.href} aria-current={item.href === current ? 'page' : undefined}>
                   {item.label}

@@ -25,9 +25,10 @@ This project uses [Semantic Versioning](https://semver.org/).
 - NASA Picture of the Day 2.0 at `/projects/nasa-apod/`: previous and next day, date box, arrow keys, full-size view, links to a date, and Surprise me. The Worker adds the picture and the share tags for each date.
 - Limit of 120 API requests per minute for each visitor.
 - Nic's portrait beside the introduction on the home page.
+- Demo and Code links on the project cards. A click anywhere else on the card opens the first one.
 - Pictures on all project cards: screenshots of the real apps, and a diagram for the homelab.
 - The Mise card shows a pizza that Nic made and photographed.
-- New NL logo in the menu panel and beside the name on project pages. New icons for browser tabs and phone home screens.
+- New NL logo in the menu panel and beside the name on project pages. It links home, in place of a Home link in the menu. New icons for browser tabs and phone home screens.
 - Contact form at `/contact/` with a spam check, a limit of 5 messages per minute for each visitor, and a "message sent" page. The Worker emails each message and stores nothing. The email link stays.
 - Dependabot: weekly grouped updates for npm packages and GitHub Actions.
 - Mise 1.0, the class version, in the archive. It links to its release on GitHub, and the featured card is now Mise 2.0.

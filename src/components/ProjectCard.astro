@@ -14,7 +14,6 @@ interface Props {
 const { project, headingLevel = 'h3', lead = false, priority = false } = Astro.props;
 const { title, summary, year, stack, status, thumbnail, thumbnailAlt, links, note } = project.data;
 const Heading = headingLevel;
-// Phase 3 adds case-study pages; until then the card links to the best available target.
 const featured = status === 'featured';
 const picture = featured
   ? {
@@ -22,7 +21,10 @@ const picture = featured
       sizes: lead ? '(min-width: 960px) 36rem, 92vw' : '(min-width: 960px) 34rem, (min-width: 720px) 46vw, 92vw',
     }
   : { widths: [176, 352], sizes: '88px' };
-const href = links.page ?? links.live ?? links.legacy ?? links.code;
+const actions = [
+  { label: 'Demo', href: links.page ?? links.live ?? links.legacy },
+  { label: 'Code', href: links.code },
+].filter((a) => a.href);
 ---
 
 <article class:list={['card', { featured, lead }]}>
@@ -39,7 +41,7 @@ const href = links.page ?? links.live ?? links.legacy ?? links.code;
   </div>
   <div class="body">
     <div class="head">
-      <Heading class="title">{href ? <a href={href}>{title}</a> : title}</Heading>
+      <Heading class="title">{title}</Heading>
       <span class="mono year">{year}</span>
     </div>
     <p class="summary">{summary}</p>
@@ -48,6 +50,16 @@ const href = links.page ?? links.live ?? links.legacy ?? links.code;
       {stack.join(' · ')}
     </p>
     {note && <p class="note">{note}</p>}
+    <ul class="links">
+      {actions.map((a) => (
+        <li>
+          <a href={a.href}>
+            {a.label}
+            <span class="visually-hidden">: {title}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
   </div>
 </article>
 
@@ -115,24 +127,6 @@ const href = links.page ?? links.live ?? links.legacy ?? links.code;
     font-size: var(--step-1);
     margin: 0;
   }
-  .title a {
-    color: var(--c-text);
-    text-decoration: none;
-  }
-  /* The whole card is the click target; the link stays the accessible name. */
-  .title a::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: var(--radius);
-  }
-  .title a:focus-visible {
-    outline: none;
-  }
-  .title a:focus-visible::after {
-    outline: 3px solid var(--c-focus);
-    outline-offset: 2px;
-  }
   .year {
     color: var(--c-muted);
   }
@@ -143,6 +137,29 @@ const href = links.page ?? links.live ?? links.legacy ?? links.code;
   .stack {
     color: var(--c-accent);
     margin: 0;
+  }
+  .links {
+    list-style: none;
+    margin: var(--space-3) 0 0;
+    padding: 0;
+    display: flex;
+    gap: var(--space-2) var(--space-6);
+  }
+  .links a {
+    display: inline-block;
+    min-height: 24px;
+    padding-block: 2px;
+  }
+  /* The first link covers the whole card. The second one sits on top of it. */
+  .links li:first-child a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius);
+  }
+  .links li + li {
+    position: relative;
+    z-index: 1;
   }
   .note {
     font-size: var(--step--1);
