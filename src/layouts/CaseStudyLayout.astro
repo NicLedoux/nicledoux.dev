@@ -16,6 +16,7 @@ const { title, description, current, ogImage } = Astro.props;
 <BaseLayout title={title} description={description} ogImage={ogImage}>
   <header class="topbar">
     <a class="name" href="/">
+      <img src="/favicon.svg" width="36" height="36" alt="" />
       {SITE.name}
     </a>
     <nav aria-label="Main">
@@ -53,13 +54,16 @@ const { title, description, current, ogImage } = Astro.props;
   .topbar {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: var(--space-2) var(--space-6);
     padding: var(--space-4) var(--space-6);
     border-bottom: 1px solid var(--c-border);
   }
   .name {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
     font-family: var(--font-display);
     font-weight: 500;
     font-size: var(--step-1);

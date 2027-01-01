@@ -49,6 +49,9 @@ const showLinks = current !== '/contact/';
       <div class="panel-scrim" aria-hidden="true"></div>
 
       <div class="panel-top">
+        <a class="logo" href="/">
+          <img src="/favicon.svg" width="56" height="56" alt={`${SITE.name}, home`} />
+        </a>
         <nav aria-label="Main">
           <ul>
             {menu.map((item) => (
@@ -165,6 +168,21 @@ const showLinks = current !== '/contact/';
     outline-color: var(--c-panel-text);
   }
 
+  .panel-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-4);
+  }
+  .logo,
+  .logo img {
+    display: block;
+  }
+  .logo img {
+    width: 44px;
+    height: 44px;
+  }
+
   nav ul,
   .social {
     list-style: none;
@@ -229,6 +247,17 @@ const showLinks = current !== '/contact/';
       height: 100vh;
       min-height: 0;
       padding: var(--space-12) var(--space-8) var(--space-8);
+    }
+    .panel-top {
+      display: block;
+    }
+    .logo {
+      width: fit-content;
+      margin-bottom: var(--space-6);
+    }
+    .logo img {
+      width: 56px;
+      height: 56px;
     }
     nav ul {
       flex-direction: column;
