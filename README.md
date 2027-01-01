@@ -1,25 +1,25 @@
 # nicledoux.dev
 
-Portfolio site of Nic Ledoux. Built with Astro and React islands, served by Cloudflare Workers.
+My portfolio site. See it at **[nicledoux.dev](https://nicledoux.dev)**.
 
-## Commands
+## What's on it
 
-| Command            | Action                                                                     |
-| ------------------ | -------------------------------------------------------------------------- |
-| `npm run dev`      | Start the dev server                                                       |
-| `npm run build`    | Build the site to `dist/` (also copies the 2022 site into `/legacy/2022/`) |
-| `npm run preview`  | Serve `dist/` with Wrangler, with production headers and redirects         |
-| `npm test`         | Build-output tests (run after a build)                                     |
-| `npm run test:e2e` | Browser and accessibility tests                                            |
-| `npm run lhci`     | Lighthouse CI (mobile)                                                     |
+- **[NASA Picture of the Day](https://nicledoux.dev/projects/nasa-apod/)**: my 2022 app stopped working when NASA retired its API, so I rebuilt it. It saves the pictures it has already loaded, so it still has something to show when NASA is down. The code is in [`src/worker`](src/worker).
+- **[Mise](https://github.com/NicLedoux/mise)**: a recipe sharing app.
+- **[Photography Wall](https://photos.nicledoux.dev)**: random landscape photos from Unsplash ([code](https://github.com/NicLedoux/photography-wall)).
+- **[Homelab](https://github.com/NicLedoux/homelab)**: the home network and apps I run.
+- **[My 2022 portfolio](https://nicledoux.dev/legacy/2022/)**: the old site, kept as an archive.
 
-## Workflow
+The rest is on the [work page](https://nicledoux.dev/work/).
 
-Work on a branch and open a pull request. Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/).
-When the checks pass, merge with `gh pr merge --squash --auto`. A merge to `main` deploys to https://nicledoux.dev.
+## How it's built
 
-## Layout
+- **[Astro](https://astro.build) and TypeScript**, with React only for the NASA viewer. The other pages are plain HTML, so they load fast.
+- **Cloudflare Workers** serve the site, the NASA API, and the contact form.
+- **GitHub Actions** tests every change in a real browser, and checks accessibility and Lighthouse scores. If a check fails, the change doesn't go live.
 
-- `src/` new site
-- `OldSite/` the 2022 site, served unchanged at `/legacy/2022/`
-- `spec/` design specification, decisions, and the calculation scripts behind its numbers
+The design decisions, and the reasons for them, are in [`spec/`](spec/portfolio.blueprint.md).
+
+## Contact
+
+Use the [contact page](https://nicledoux.dev/contact/).

@@ -162,6 +162,7 @@ test.describe('legacy site and headers', () => {
       ['/legacy/wow/', '/legacy/2022/assets/portfolio/wow/'],
       ['/legacy/nasa-apod-v1/', '/legacy/2022/assets/portfolio/NASA_apod/'],
       ['/legacy/furniture-world/', '/legacy/2022/assets/portfolio/FurnitureWorld/'],
+      ['/legacy/2022/assets/portfolio/nasa_apod/', '/legacy/2022/assets/portfolio/NASA_apod/'],
       ['/legacy/photography/', 'https://photos.nicledoux.dev/'],
       ['/legacy/2022/assets/portfolio/photography/index.html', 'https://photos.nicledoux.dev/'],
       ['/legacy/2022/assets/portfolio/Photography/index.html', 'https://photos.nicledoux.dev/'],
