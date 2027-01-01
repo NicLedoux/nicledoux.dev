@@ -47,6 +47,8 @@ This project uses [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- The sun is in the center of the photo on the home page.
+- The photo on the work page is zoomed out, to show all of Mt St Helens and the meteor.
 - Wider main column with larger text on the home page. The first project is a large card, and the others are in two columns (D31).
 - Featured cards show a large picture: on top in a narrow column, at the side in a wide one. Archive cards keep the small picture (D30).
 - The work page has the photo menu, like the other main pages. Its photo is Mt St Helens with a meteor.

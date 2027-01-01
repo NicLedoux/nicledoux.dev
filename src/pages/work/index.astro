@@ -13,7 +13,8 @@ const archive = await getProjects('archive');
   description="Projects by Nic Ledoux: full-stack apps, edge APIs, HTML email, and early web projects."
   photo={stHelens}
   photoAlt="Snow-covered Mount St. Helens at night, under Orion and a meteor."
-  focus="60% 50%"
+  focus="52% 60%"
+  wide
   caption="Meteor, Mt St Helens"
   current="/work/"
 >
@@ -25,6 +26,25 @@ const archive = await getProjects('archive');
 </PanelLayout>
 
 <style>
+  /*
+   * The panel is tall and narrow, so a photo that fills it loses its sides. Here the photo keeps its shape,
+   * and fades into the color of its own sky above and into dark ground below (D37).
+   */
+  @media (min-width: 960px) {
+    :global(.panel.wide) {
+      background:
+        linear-gradient(transparent 70%, rgb(24 27 30) 90%),
+        linear-gradient(to right, rgb(36 48 58), rgb(34 42 51), rgb(26 31 38));
+    }
+    :global(.panel.wide .panel-photo img) {
+      inset: auto auto 7rem 50%;
+      width: max(33rem, 46vh);
+      max-width: none;
+      height: auto;
+      transform: translateX(-52%);
+      mask-image: linear-gradient(transparent, #000 18%, #000 84%, transparent);
+    }
+  }
   .group {
     margin-top: var(--space-8);
   }

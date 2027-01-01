@@ -9,6 +9,9 @@ export const PANEL_WIDTHS = [640, 960, 1280, 1600, 2000, 2560] as const;
 // Mobile: header is 33vh tall and full width -> width is max(100vw, 33vh x 1.52 = 50vh).
 export const PANEL_SIZES = '(min-width: 960px) 152vh, max(100vw, 50vh)';
 
+// Zoomed-out photo (D37): on desktop its width is set in src/pages/work/index.astro.
+export const WIDE_PANEL_SIZES = '(min-width: 960px) max(33rem, 46vh), max(100vw, 50vh)';
+
 export interface PanelSource {
   type: string;
   srcset: string;
@@ -32,7 +35,7 @@ async function srcsetFor(src: ImageMetadata, format: 'avif' | 'webp' | 'jpg', qu
 }
 
 /** Build the <picture> sources and the preload data for one panel photo. */
-export async function buildPanelImage(src: ImageMetadata): Promise<PanelImage> {
+export async function buildPanelImage(src: ImageMetadata, sizes: string = PANEL_SIZES): Promise<PanelImage> {
   const [avif, webp, jpg] = await Promise.all([
     srcsetFor(src, 'avif', 48),
     srcsetFor(src, 'webp', 70),
@@ -51,6 +54,6 @@ export async function buildPanelImage(src: ImageMetadata): Promise<PanelImage> {
       width: largest.w,
       height: Math.round((largest.w * src.height) / src.width),
     },
-    sizes: PANEL_SIZES,
+    sizes,
   };
 }

@@ -8,6 +8,7 @@ The project uses [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Decision D37: the work page photo is zoomed out on desktop.
 - Decision D36: nicledoux.com is retired and redirects to nicledoux.dev.
 - Decision D35: the Photography Wall moves to `photos.nicledoux.dev`, with its key on a Worker.
 - Decision D34: project cards have Demo and Code links.
