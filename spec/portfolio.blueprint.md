@@ -315,7 +315,7 @@ Collection Projects {
 Layout PhotoPanel {
   desktop (>= 960 px): {
     left:  "fixed panel, 20rem (320 px) wide, a little wider than its text, full viewport height: one landscape photo; overlay >= 0.62 black behind text, lighter (0.25) where no text sits",
-    left_content: [menu (serif: Home, Work, About, Resume, Contact), email and social links (not on contact), photo credit],   // D26: a menu, no name or pitch
+    left_content: [logo (links home), menu (serif: Work, About, Resume, Contact), email and social links (not on contact), photo credit],   // D26: a menu, no name or pitch
     right: "scrolling work column, light background, project cards with thumbnail, title, year, one line, stack"
   },
   mobile (< 960 px): "photo becomes a header (about 33vh) with the menu in one row; no hamburger button (D26); work column follows",
@@ -930,6 +930,8 @@ Pipeline LighthouseCI {
 | D30 | How do cards show the pictures? | Featured cards show a 16:10 picture, on top in a narrow column and at the side in a wide one. Archive cards keep the 88 px picture. At 88 px a screenshot is not readable. Mise uses a local copy with sample recipes until Phase 4. The homelab uses a diagram made from the one in its repo. | 2026-12-29 |
 | D31 | How does the main column use a wide screen? | Maximum width 80rem instead of 52rem. Existing content is larger; no new content. The first featured project is a full-width card. Other cards are in two columns, so four cards fill two rows. Paragraphs stop at 68 characters. The home page shows Nic's portrait from the 2022 site beside the introduction. | 2026-12-29 |
 | D32 | Which address sends the contact form email? | `website@nicledoux.dev`, with `nicledoux.dev` as a Cloudflare Email Sending domain. No MX change is needed (V7). The draft of a message stays in the visitor's browser until it is sent. | 2026-12-29 |
+| D33 | How does a visitor go home? | The NL logo links home on every page. The menu has no Home link, because it was the same link twice. |
+| D34 | What do the cards link to? | A Demo link and a Code link, each only when it exists. The first link covers the card. The title is not a link, so no address is there twice. |
 | D19 | Branches and cutover? (superseded by D21) | `main` stays the old Netlify site until Phase 5. Phase branches merge into `react-rebuild`. CI deploys `react-rebuild` to a workers.dev test URL. Cutover: stop Netlify auto-publish first, attach the domain to the Worker, merge to `main`, move the deploy trigger to `main`, keep Netlify 1 week as a fallback. | 2026-12-11 |
 | D0 | Which branch holds the v2 work? (superseded by D21) | `react-rebuild` in `NicLedoux/NicLedoux.com` | 2026-12-11 |
 

@@ -53,6 +53,18 @@ describe('build output', () => {
     }
   });
 
+  it('cards show a demo link, a code link, or both (D34)', () => {
+    const cards = read('work/index.html').match(/<article class="card[\s\S]*?<\/article>/g) ?? [];
+    const labels = (title: string) => {
+      const card = cards.find((c) => c.includes(`: ${title}</span>`)) ?? '';
+      return [...card.matchAll(/<a [^>]*>\s*(\w+)/g)].map((m) => m[1]).join(' ');
+    };
+    for (const card of cards) expect(card).toMatch(/<a /);
+    expect(labels('NASA Picture of the Day 2.0')).toBe('Demo Code');
+    expect(labels('Homelab')).toBe('Code');
+    expect(labels('Furniture World Emailer')).toBe('Demo');
+  });
+
   it('every project card has a picture with alt text (D30)', () => {
     for (const page of ['index.html', 'work/index.html']) {
       const cards = read(page).match(/<article class="card[\s\S]*?<\/article>/g) ?? [];
@@ -147,7 +159,6 @@ describe('build output', () => {
     const [panel, column] = read('index.html').split('<main');
     const nav = panel.match(/<nav aria-label="Main"[\s\S]*?<\/nav>/)?.[0] ?? '';
     expect([...nav.matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map((m) => m[1].trim())).toEqual([
-      'Home',
       'Work',
       'About',
       'Résumé',
