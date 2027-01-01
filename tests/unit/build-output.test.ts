@@ -231,3 +231,16 @@ describe('build output', () => {
     },
   );
 });
+
+describe('icons', () => {
+  it('every icon that a page or the manifest names is in the build', () => {
+    const hrefs = [
+      ...read('index.html').matchAll(/<link rel="(?:icon|apple-touch-icon|manifest)" href="([^"]+)"/g),
+    ].map((m) => m[1]);
+    expect(hrefs).toContain('/favicon.svg');
+    expect(hrefs).toContain('/site.webmanifest');
+    const { icons } = JSON.parse(read('site.webmanifest')) as { icons: { src: string }[] };
+    for (const icon of [...hrefs, ...icons.map((i) => i.src)])
+      expect(existsSync(path.join(DIST, icon)), icon).toBe(true);
+  });
+});
