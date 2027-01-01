@@ -934,6 +934,7 @@ Pipeline LighthouseCI {
 | D34 | What do the cards link to? | A Demo link and a Code link, each only when it exists. The first link covers the card. The title is not a link, so no address is there twice. |
 | D35 | Where is the Photography Wall? | In its own repo, at `photos.nicledoux.dev`. A Worker holds the Unsplash key. The 2022 copy is removed, and its links redirect. |
 | D36 | What happens to nicledoux.com? | It is retired. Cloudflare redirects the home page to `nicledoux.dev`, and every other address to the same path in `/legacy/2022/`. The domain and its email records stay. |
+| D37 | How does a wide photo fit the tall panel? | The work page photo is zoomed out on desktop, so the full mountain and the meteor show. The panel above it has the color of the photo's sky. |
 | D19 | Branches and cutover? (superseded by D21) | `main` stays the old Netlify site until Phase 5. Phase branches merge into `react-rebuild`. CI deploys `react-rebuild` to a workers.dev test URL. Cutover: stop Netlify auto-publish first, attach the domain to the Worker, merge to `main`, move the deploy trigger to `main`, keep Netlify 1 week as a fallback. | 2026-12-11 |
 | D0 | Which branch holds the v2 work? (superseded by D21) | `react-rebuild` in `NicLedoux/NicLedoux.com` | 2026-12-11 |
 
