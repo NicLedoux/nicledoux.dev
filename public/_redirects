@@ -17,3 +17,7 @@
 /legacy/2022/assets/NicLedouxResume.pdf  /NicLedouxResume.pdf  301
 /legacy/furniture-world/   /legacy/2022/assets/portfolio/FurnitureWorld/     301
 /legacy/furniture-world    /legacy/2022/assets/portfolio/FurnitureWorld/     301
+# nicledoux.com redirects here. Its old host ignored upper and lower case, so these addresses worked there.
+/legacy/2022/assets/portfolio/nasa_apod/*  /legacy/2022/assets/portfolio/NASA_apod/:splat  301
+/legacy/2022/assets/portfolio/cocktailsearchapp/*  /legacy/2022/assets/portfolio/CocktailSearchApp/:splat  301
+/legacy/2022/assets/portfolio/furnitureworld/*  /legacy/2022/assets/portfolio/FurnitureWorld/:splat  301

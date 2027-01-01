@@ -8,6 +8,7 @@ This project uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Old `nicledoux.com` addresses in lowercase, such as `/assets/portfolio/nasa_apod/`, go to the right page.
 - Astro 7 site with React islands, TypeScript, and static output.
 - Photo panel layout for the home, about, and contact pages. The overlay is at least 0.62 behind text.
 - Full-width layout for the work page and the 404 page.
