@@ -5,10 +5,12 @@
 /legacy/wow                 /legacy/2022/assets/portfolio/wow/                301
 /legacy/cocktail-search/    /legacy/2022/assets/portfolio/CocktailSearchApp/  301
 /legacy/cocktail-search     /legacy/2022/assets/portfolio/CocktailSearchApp/  301
-/legacy/photography/        /legacy/2022/assets/portfolio/Photography/        301
-/legacy/photography         /legacy/2022/assets/portfolio/Photography/        301
-# Case fix: the old index links to "photography/", the folder is "Photography/".
-/legacy/2022/assets/portfolio/photography/*  /legacy/2022/assets/portfolio/Photography/:splat  301
+# The 2022 photography page had an API key in its JavaScript. The new app replaces it.
+/legacy/photography/        https://photos.nicledoux.dev/  301
+/legacy/photography         https://photos.nicledoux.dev/  301
+# The old index links to "photography/", the folder was "Photography/".
+/legacy/2022/assets/portfolio/photography/*  https://photos.nicledoux.dev/  301
+/legacy/2022/assets/portfolio/Photography/*  https://photos.nicledoux.dev/  301
 # Case fix: the old index uses "thumbs/wow.jpg", the file is "thumbs/Wow.jpg".
 /legacy/2022/images/thumbs/wow.jpg  /legacy/2022/images/thumbs/Wow.jpg  301
 # One copy of the resume, so an old one cannot stay public.

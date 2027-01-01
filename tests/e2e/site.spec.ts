@@ -157,17 +157,20 @@ test.describe('legacy site and headers', () => {
     expect(failed).toEqual([]);
   });
 
-  test('legacy short links and the photography case fix redirect', async ({ request }) => {
+  test('legacy short links redirect, and photography goes to the new app', async ({ request }) => {
     const cases: [string, string][] = [
       ['/legacy/wow/', '/legacy/2022/assets/portfolio/wow/'],
       ['/legacy/nasa-apod-v1/', '/legacy/2022/assets/portfolio/NASA_apod/'],
       ['/legacy/furniture-world/', '/legacy/2022/assets/portfolio/FurnitureWorld/'],
-      ['/legacy/2022/assets/portfolio/photography/index.html', '/legacy/2022/assets/portfolio/Photography/index.html'],
+      ['/legacy/photography/', 'https://photos.nicledoux.dev/'],
+      ['/legacy/2022/assets/portfolio/photography/index.html', 'https://photos.nicledoux.dev/'],
+      ['/legacy/2022/assets/portfolio/Photography/index.html', 'https://photos.nicledoux.dev/'],
     ];
     for (const [from, to] of cases) {
       const r = await request.get(from, { maxRedirects: 0 });
       expect(r.status(), from).toBe(301);
-      expect(new URL(r.headers()['location'], 'http://x').pathname, from).toBe(to);
+      const location = r.headers()['location'];
+      expect(to.startsWith('/') ? new URL(location, 'http://x').pathname : location, from).toBe(to);
     }
   });
 

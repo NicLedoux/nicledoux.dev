@@ -58,6 +58,7 @@ This project uses [Semantic Versioning](https://semver.org/).
 
 ### Security
 
+- The 2022 Photography Wall is gone from the site, because its JavaScript had an API key. The card and the old links go to the new app at `photos.nicledoux.dev`.
 - `css-select`, `css-what`, and `domutils` use patched versions under `svgo` (5 alerts). They run only at build time.
 
 ### Removed
