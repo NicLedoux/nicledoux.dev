@@ -8,6 +8,7 @@ The project uses [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Decision D35: the Photography Wall moves to `photos.nicledoux.dev`, with its key on a Worker.
 - Decision D34: project cards have Demo and Code links.
 - Decision D33: the logo links home, and the menu has no Home link.
 - Decision D32: the contact form sends from `website@nicledoux.dev`. Email Sending does not change the Proton mail records (V7).

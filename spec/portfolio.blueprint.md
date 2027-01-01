@@ -932,6 +932,7 @@ Pipeline LighthouseCI {
 | D32 | Which address sends the contact form email? | `website@nicledoux.dev`, with `nicledoux.dev` as a Cloudflare Email Sending domain. No MX change is needed (V7). The draft of a message stays in the visitor's browser until it is sent. | 2026-12-29 |
 | D33 | How does a visitor go home? | The NL logo links home on every page. The menu has no Home link, because it was the same link twice. |
 | D34 | What do the cards link to? | A Demo link and a Code link, each only when it exists. The first link covers the card. The title is not a link, so no address is there twice. |
+| D35 | Where is the Photography Wall? | In its own repo, at `photos.nicledoux.dev`. A Worker holds the Unsplash key. The 2022 copy is removed, and its links redirect. |
 | D19 | Branches and cutover? (superseded by D21) | `main` stays the old Netlify site until Phase 5. Phase branches merge into `react-rebuild`. CI deploys `react-rebuild` to a workers.dev test URL. Cutover: stop Netlify auto-publish first, attach the domain to the Worker, merge to `main`, move the deploy trigger to `main`, keep Netlify 1 week as a fallback. | 2026-12-11 |
 | D0 | Which branch holds the v2 work? (superseded by D21) | `react-rebuild` in `NicLedoux/NicLedoux.com` | 2026-12-11 |
 

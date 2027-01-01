@@ -186,6 +186,8 @@ describe('build output', () => {
 
   it('every redirect target exists', () => {
     for (const r of parseRedirects()) {
+      // The only other address is the Photography Wall, which has its own repo (D35).
+      if (r.to === 'https://photos.nicledoux.dev/') continue;
       const to = r.to.replace(':splat', 'index.html');
       expect(resolveTarget(to), `${r.from} -> ${r.to}`).not.toBeNull();
       expect(['301', '302']).toContain(r.status);
